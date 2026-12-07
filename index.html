@@ -175,6 +175,8 @@
       .rname .rfreq { font-family: "Tajawal", sans-serif; font-weight: 700; font-size: .78rem; color: #b34a63; background: #f9e3e0; border-radius: 999px; padding: 1px 9px; white-space: nowrap; flex: none; line-height: 1.6; }
       .rdesc { font-size: .92rem; line-height: 1.65; color: #6d4750; margin-top: 1px; }
       .rprice { font-size: .83rem; font-weight: 700; color: #5f7d5a; margin-top: 3px; }
+      .rexamples { font-size: .85rem; line-height: 1.6; color: #96603c; margin-top: 3px; }
+      .rexamples strong { font-family: "Cairo", sans-serif; font-weight: 800; }
       .weekly-box {
         margin-top: 18px; background: rgba(255, 255, 255, .65); border: 1.5px dashed #e3a894;
         border-radius: 14px; padding: 12px 15px;
@@ -491,6 +493,46 @@
         serum: "سيروم", moisturizer: "مرطب", sunscreen: "واقي شمس",
         treatment: "منتج علاجي", mask: "ماسك", nightCream: "كريم ليلي"
       };
+      /* أمثلة منتجات حقيقية متوفرة في السوق المصري لكل خطوة وميزانية — أسماء استرشادية، التوفر والأسعار بيتغيروا */
+      var EXAMPLES = {
+        cleanser:   { eco: ["غسول ستارفيل", "غسول إيفا سكين كير", "غسول بوبانا"], mid: ["CeraVe Foaming Cleanser", "Simple Refreshing Facial Wash"], premium: ["La Roche-Posay Effaclar Gel", "Bioderma Sébium Gel", "Vichy Normaderm Gel"] },
+        micellar:   { eco: ["ماء ميسيلار إيفا", "ماء ميسيلار بوبانا"], mid: ["Garnier Micellar Water", "Simple Micellar Water"], premium: ["Bioderma Sensibio H2O", "La Roche-Posay Micellar Water"] },
+        toner:      { eco: ["تونر إيفا", "ماء ورد طبيعي"], mid: ["Simple Soothing Toner", "تونر نيتروجينا الخالي من الكحول"], premium: ["La Roche-Posay Soothing Toner", "Bioderma Hydrabio Tonique"] },
+        ha:         { eco: ["سيروم هيالورونيك ستارفيل", "سيروم إيفا هيالورونيك"], mid: ["The Ordinary Hyaluronic Acid 2% + B5", "L'Oréal Revitalift HA Serum"], premium: ["Vichy Minéral 89", "La Roche-Posay Hyalu B5"] },
+        vitc:       { eco: ["سيروم فيتامين C ستارفيل", "سيروم إيفا فيتامين C"], mid: ["Garnier Vitamin C Serum", "The Ordinary Ascorbic Acid 8%"], premium: ["La Roche-Posay Pure Vitamin C10", "Vichy Liftactiv Vitamin C"] },
+        nia:        { eco: ["سيروم نياسيناميد ستارفيل"], mid: ["The Ordinary Niacinamide 10% + Zinc 1%"], premium: ["La Roche-Posay Mela B3 Serum", "The INKEY List Niacinamide"] },
+        retinol:    { eco: [], mid: ["The Ordinary Retinol 0.2% in Squalane", "CeraVe Resurfacing Retinol Serum"], premium: ["La Roche-Posay Retinol B3 Serum", "Neutrogena Rapid Wrinkle Repair"] },
+        bakuchiol:  { eco: [], mid: ["The Ordinary Multi-Peptide Serum"], premium: ["The INKEY List Collagen Peptide Serum"] },
+        bright:     { eco: ["سيروم تفتيح ستارفيل"], mid: ["The Ordinary Alpha Arbutin 2% + HA", "Garnier Vitamin C Serum"], premium: ["La Roche-Posay Mela B3", "Eucerin Anti-Pigment Serum"] },
+        soothe:     { eco: ["كريم بانثينول من الصيدلية", "جل ألوفيرا إيفا"], mid: ["The Ordinary Soothing & Barrier Support Serum", "CeraVe Hydrating Serum"], premium: ["La Roche-Posay Cicaplast B5 Serum", "Avène Cicalfate+ Serum"] },
+        bha:        { eco: ["غسول ساليسيليك ستارفيل"], mid: ["The Ordinary Salicylic Acid 2% Solution", "CeraVe SA Cleanser"], premium: ["Paula's Choice 2% BHA Liquid", "La Roche-Posay Effaclar Duo+"] },
+        exfol:      { eco: [], mid: ["The Ordinary Lactic Acid 5% + HA", "The Ordinary Glycolic Acid 7% Toner"], premium: ["Paula's Choice 8% AHA Gel"] },
+        moisturizer:{ eco: ["كريم إيفا بالجلسرين", "Nivea Soft", "كريم مرطب بوبانا"], mid: ["CeraVe Moisturising Cream", "Neutrogena Hydro Boost Gel", "Simple Hydrating Moisturiser"], premium: ["La Roche-Posay Lipikar Baume AP+M", "Bioderma Atoderm Crème", "Avène Hydrance"] },
+        sunscreen:  { eco: ["صن بلوك بوبانا SPF50", "إيفا صن بلوك SPF50"], mid: ["Garnier Ambre Solaire SPF50", "Nivea Sun SPF50"], premium: ["La Roche-Posay Anthelios UVMune 400", "Bioderma Photoderm", "Vichy Capital Soleil"] },
+        nightCream: { eco: ["كريم ليلي إيفا", "Nivea Crème"], mid: ["Simple Vital Vitamin Night Cream", "CeraVe Moisturising Cream"], premium: ["La Roche-Posay Toleriane Night", "Vichy Aqualia Thermal Night"] }
+      };
+      function exampleKey(step) {
+        var n = step.name;
+        if (n.indexOf("بديل لطيف للريتينول") > -1) return "bakuchiol";
+        if (n.indexOf("فيتامين C") > -1) return "vitc";
+        if (n.indexOf("هيالورونيك") > -1 || n.indexOf("ترطيب ليلي") > -1) return "ha";
+        if (n.indexOf("نياسيناميد") > -1) return "nia";
+        if (n.indexOf("ريتينول") > -1) return "retinol";
+        if (n.indexOf("تفتيح") > -1) return "bright";
+        if (n.indexOf("مهدّئ") > -1 || n.indexOf("مرمّم") > -1) return "soothe";
+        if (n.indexOf("الساليسيليك") > -1 || n.indexOf("علاج الحبوب") > -1) return "bha";
+        if (n.indexOf("مقشّر") > -1 || n.indexOf("تقشير") > -1) return "exfol";
+        return step.cat;
+      }
+      function examplesFor(step, budgetId) {
+        var g = EXAMPLES[exampleKey(step)];
+        if (!g) return [];
+        return g[budgetId] || g.mid || [];
+      }
+      function examplesText(step, budgetId) {
+        var ex = examplesFor(step, budgetId);
+        return ex.length ? "أمثلة من السوق المصري: " + ex.join("، ") : "";
+      }
 
       /* ---------------- State ---------------- */
       var state = { skin: null, concerns: {}, budget: "mid", generated: false };
@@ -663,15 +705,17 @@
       var MOON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.8A8.4 8.4 0 1 1 9.2 4a6.8 6.8 0 0 0 10.8 10.8Z" fill="#93334d"/></svg>';
       var SPARK_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z" fill="#c08a3e"/></svg>';
 
-      function stepHTML(step, idx, P) {
+      function stepHTML(step, idx, P, budgetId) {
+        var ex = examplesFor(step, budgetId);
+        var exHTML = ex.length ? '<div class="rexamples"><strong>أمثلة من السوق:</strong> ' + ex.map(esc).join("، ") + "</div>" : "";
         return '<li><span class="rnum">' + (idx + 1) + '</span><div class="rbody">' +
           '<div class="rname"><span class="rname-text">' + esc(step.name) + '</span><span class="rfreq">' + esc(step.freq) + "</span></div>" +
           '<div class="rdesc">' + esc(step.desc) + "</div>" +
-          '<div class="rprice">السعر التقريبي: ' + priceText(P[step.cat]) + "</div>" +
+          '<div class="rprice">السعر التقريبي: ' + priceText(P[step.cat]) + "</div>" + exHTML +
           "</div></li>";
       }
-      function sectionHTML(title, icon, freq, steps, P) {
-        var items = steps.map(function (s, i) { return stepHTML(s, i, P); }).join("");
+      function sectionHTML(title, icon, freq, steps, P, budgetId) {
+        var items = steps.map(function (s, i) { return stepHTML(s, i, P, budgetId); }).join("");
         return '<div class="card-sec"><div class="card-sec-head"><span class="ic">' + icon + "</span><h3>" + title +
           '</h3><span class="freq">' + freq + '</span></div><ol class="rsteps">' + items + "</ol></div>";
       }
@@ -682,8 +726,8 @@
         r.concerns.forEach(function (c) { meta.push(c); });
         var html = '<div class="card-top"><h2 class="card-title">روتيني للعناية بالبشرة</h2><div class="card-meta">' +
           meta.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + "</div></div>";
-        html += sectionHTML("روتين الصباح", SUN_SVG, "كل يوم", r.morning, P);
-        html += sectionHTML("روتين المساء", MOON_SVG, "كل ليلة", r.evening, P);
+        html += sectionHTML("روتين الصباح", SUN_SVG, "كل يوم", r.morning, P, r.budget);
+        html += sectionHTML("روتين المساء", MOON_SVG, "كل ليلة", r.evening, P, r.budget);
         html += '<div class="weekly-box"><h4>' + SPARK_SVG + ' مرة أو مرتين أسبوعياً</h4><ul>' +
           r.weekly.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul></div>";
         r.notes.forEach(function (n) {
@@ -691,7 +735,7 @@
         });
         html += '<div class="card-total">التكلفة التقديرية للروتين كامل: ' + priceText(r.total) +
           "<small>أسعار استرشادية تقريبية من السوق المصري — تختلف حسب المكان والعروض</small></div>";
-        html += '<div class="card-foot">صُنعت بمنظّم روتين العناية بالبشرة — للتوعية العامة وليست بديلاً عن طبيب الجلدية</div>';
+        html += '<div class="card-foot">أسماء المنتجات أمثلة استرشادية من السوق المصري — التوفر والأسعار بيتغيروا، واختاري النسخة المناسبة لنوع بشرتك. صُنعت بمنظّم روتين العناية بالبشرة — للتوعية العامة وليست بديلاً عن طبيب الجلدية</div>';
         $("card").innerHTML = html;
       }
 
@@ -703,10 +747,10 @@
         if (r.concerns.length) lines.push("التركيز على: " + r.concerns.join("، "));
         lines.push("");
         lines.push("— روتين الصباح —");
-        r.morning.forEach(function (s, i) { lines.push((i + 1) + ". " + s.name + " (" + s.freq + "): " + s.desc + " [تقريباً " + priceText(P[s.cat]) + "]"); });
+        r.morning.forEach(function (s, i) { var t = examplesText(s, r.budget); lines.push((i + 1) + ". " + s.name + " (" + s.freq + "): " + s.desc + " [تقريباً " + priceText(P[s.cat]) + "]" + (t ? " (" + t + ")" : "")); });
         lines.push("");
         lines.push("— روتين المساء —");
-        r.evening.forEach(function (s, i) { lines.push((i + 1) + ". " + s.name + " (" + s.freq + "): " + s.desc + " [تقريباً " + priceText(P[s.cat]) + "]"); });
+        r.evening.forEach(function (s, i) { var t = examplesText(s, r.budget); lines.push((i + 1) + ". " + s.name + " (" + s.freq + "): " + s.desc + " [تقريباً " + priceText(P[s.cat]) + "]" + (t ? " (" + t + ")" : "")); });
         lines.push("");
         lines.push("— مرة أو مرتين أسبوعياً —");
         r.weekly.forEach(function (w) { lines.push("• " + w); });
@@ -775,7 +819,9 @@
               var nameLines = wrapLines(meas, s.name + "  ·  " + s.freq, CW - 90);
               meas.font = "400 29px Tajawal, sans-serif";
               var descLines = wrapLines(meas, s.desc, CW - 90);
-              h += Math.max(1, nameLines.length) * 44 + descLines.length * 42 + 40 + 34;
+              meas.font = "700 26px Tajawal, sans-serif";
+              var exLines = wrapLines(meas, examplesText(s, r.budget), CW - 90);
+              h += Math.max(1, nameLines.length) * 44 + descLines.length * 42 + 40 + 34 + (exLines.length ? exLines.length * 38 + 8 : 0);
             });
             h += 18;
           }
@@ -844,7 +890,9 @@
             var nameLines = wrapLines(ctx, s.name + "  ·  " + s.freq, CW - 90);
             ctx.font = "400 29px Tajawal, sans-serif";
             var descLines = wrapLines(ctx, s.desc, CW - 90);
-            var boxH = nameLines.length * 44 + descLines.length * 42 + 40 + 32;
+            ctx.font = "700 26px Tajawal, sans-serif";
+            var exLines = wrapLines(ctx, examplesText(s, r.budget), CW - 90);
+            var boxH = nameLines.length * 44 + descLines.length * 42 + 40 + 32 + (exLines.length ? exLines.length * 38 + 8 : 0);
             ctx.fillStyle = "rgba(255,255,255,.82)";
             roundRect(ctx, PAD, y, CW, boxH, 20); ctx.fill();
             ctx.strokeStyle = T.boxBorder; ctx.lineWidth = 2;
@@ -862,6 +910,11 @@
             descLines.forEach(function (ln) { ctx.fillText(ln, tx, ty); ty += 42; });
             ctx.fillStyle = "#5f7d5a"; ctx.font = "700 26px Tajawal, sans-serif";
             ctx.fillText("السعر التقريبي: " + priceText(P[s.cat]), tx, ty + 2);
+            if (exLines.length) {
+              ctx.fillStyle = "#96603c"; ctx.font = "700 26px Tajawal, sans-serif";
+              var ey = ty + 44;
+              exLines.forEach(function (ln) { ctx.fillText(ln, tx, ey); ey += 38; });
+            }
             y += boxH + 14;
           });
           y += 10;
