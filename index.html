@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="أداة مجانية تبني لك روتين عناية بالبشرة صباحي ومسائي خطوة بخطوة حسب نوع بشرتك ومشاكلها وميزانيتك بالجنيه المصري — بطاقة جاهزة للحفظ والمشاركة." />
+    <link rel="icon" href="data:," />
+    <title>منظّم روتين العناية بالبشرة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+    </style>
+    <style>
+      :root {
+        --bg: #fdf7f4;
+        --surface: #ffffff;
+        --surface-soft: #fbeeea;
+        --ink: #40262e;
+        --ink-soft: #7a5a63;
+        --line: #f0d9d2;
+        --rose: #b34a63;
+        --rose-deep: #93334d;
+        --rose-soft: #f9e3e0;
+        --peach: #e8907c;
+        --sage: #5f7d5a;
+        --gold: #c08a3e;
+        --shadow: 0 10px 30px rgba(147, 51, 77, .10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #201619;
+          --surface: #2c1e22;
+          --surface-soft: #38262b;
+          --ink: #f6e8e4;
+          --ink-soft: #cfa9ae;
+          --line: #4a3238;
+          --rose: #e79fb2;
+          --rose-deep: #f0b7c4;
+          --rose-soft: #452c33;
+          --peach: #eda58f;
+          --sage: #a9c39f;
+          --gold: #dcb26e;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Tajawal", system-ui, sans-serif;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+      h1, h2, h3 { font-family: "Cairo", "Tajawal", sans-serif; line-height: 1.35; margin: 0; }
+
+      header.hero { text-align: center; padding: 18px 4px 6px; }
+      .hero .drop {
+        width: 54px; height: 54px; margin: 0 auto 10px;
+        display: grid; place-items: center;
+        background: var(--rose-soft); border-radius: 50%;
+      }
+      .hero h1 { font-size: 1.85rem; font-weight: 900; color: var(--rose-deep); }
+      .hero p { margin: 8px auto 0; max-width: 46ch; color: var(--ink-soft); font-size: 1.02rem; }
+
+      section.step-block { margin-top: 30px; }
+      .step-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+      .step-num {
+        flex: none; width: 30px; height: 30px; border-radius: 50%;
+        background: var(--rose); color: #fff; font-family: "Cairo", sans-serif;
+        font-weight: 800; font-size: .95rem; display: grid; place-items: center;
+        transform: translateY(6px);
+      }
+      .step-head h2 { font-size: 1.22rem; font-weight: 800; }
+      .step-head .hint { color: var(--ink-soft); font-size: .9rem; }
+
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      @media (min-width: 560px) { .grid { grid-template-columns: repeat(3, 1fr); } .grid .opt:last-child { grid-column: auto; } }
+      .opt {
+        appearance: none; text-align: right; cursor: pointer;
+        background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius);
+        padding: 12px 14px; font: inherit; color: var(--ink);
+        transition: border-color .15s ease, background .15s ease, transform .15s ease;
+        min-height: 44px;
+      }
+      .opt:hover { border-color: var(--peach); }
+      .opt .opt-name { font-family: "Cairo", sans-serif; font-weight: 800; font-size: 1.05rem; display: block; }
+      .opt .opt-desc { color: var(--ink-soft); font-size: .85rem; line-height: 1.55; display: block; margin-top: 2px; }
+      .opt[aria-pressed="true"] {
+        border-color: var(--rose); background: var(--rose-soft);
+        box-shadow: inset 0 0 0 1px var(--rose);
+      }
+      .opt[aria-pressed="true"] .opt-name { color: var(--rose-deep); }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+      .chip {
+        appearance: none; cursor: pointer; font: inherit; font-weight: 700; font-size: .98rem;
+        background: var(--surface); color: var(--ink);
+        border: 2px solid var(--line); border-radius: 999px; padding: 8px 18px;
+        transition: border-color .15s ease, background .15s ease, color .15s ease;
+        min-height: 44px;
+      }
+      .chip:hover { border-color: var(--peach); }
+      .chip[aria-pressed="true"] { background: var(--rose); border-color: var(--rose); color: #fff; }
+
+      .budget-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+      @media (min-width: 560px) { .budget-grid { grid-template-columns: repeat(3, 1fr); } }
+
+      .cta {
+        margin-top: 30px; width: 100%; appearance: none; border: 0; cursor: pointer;
+        background: var(--rose); color: #fff; border-radius: 999px;
+        font-family: "Cairo", sans-serif; font-weight: 800; font-size: 1.15rem;
+        padding: 14px 20px; min-height: 54px;
+        box-shadow: 0 12px 24px rgba(179, 74, 99, .28);
+        transition: background .15s ease, transform .15s ease, opacity .15s ease;
+      }
+      .cta:hover:not(:disabled) { background: var(--rose-deep); }
+      .cta:active:not(:disabled) { transform: scale(.985); }
+      .cta:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+      .cta-note { text-align: center; color: var(--ink-soft); font-size: .88rem; margin-top: 8px; }
+
+      /* ---------- Shareable card (fixed light design so the PNG looks the same everywhere) ---------- */
+      #result { margin-top: 38px; display: none; }
+      #result.show { display: block; }
+      .card {
+        background: linear-gradient(165deg, #fff8f5 0%, #fdeeea 55%, #fbe7e1 100%);
+        color: #40262e; border-radius: 26px; padding: 26px 22px 22px;
+        box-shadow: var(--shadow); border: 1px solid #f3d5cd;
+        position: relative; overflow: hidden;
+      }
+      .card::before, .card::after {
+        content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+      }
+      .card::before { width: 190px; height: 190px; background: rgba(232, 144, 124, .16); top: -70px; left: -60px; }
+      .card::after { width: 130px; height: 130px; background: rgba(179, 74, 99, .10); bottom: -50px; right: -40px; }
+      .card > * { position: relative; }
+      .card-top { text-align: center; }
+      .card-top .card-title { font-size: 1.5rem; font-weight: 900; color: #93334d; }
+      .card-meta { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+      .card-meta span {
+        background: #fff; border: 1px solid #f0d0c8; color: #8a4356;
+        border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 700;
+      }
+      .card-sec { margin-top: 22px; }
+      .card-sec-head { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+      .card-sec-head .ic {
+        width: 34px; height: 34px; flex: none; border-radius: 50%;
+        display: grid; place-items: center; background: #fff; border: 1px solid #f0d0c8;
+      }
+      .card-sec-head h3 { font-size: 1.18rem; font-weight: 800; color: #93334d; }
+      .card-sec-head .freq { margin-inline-start: auto; font-size: .82rem; color: #a06a76; font-weight: 700; }
+      ol.rsteps { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+      ol.rsteps li {
+        background: rgba(255, 255, 255, .78); border: 1px solid #f3d8d1; border-radius: 14px;
+        padding: 10px 13px; display: flex; gap: 11px;
+      }
+      .rnum {
+        flex: none; width: 26px; height: 26px; border-radius: 50%; margin-top: 3px;
+        background: #b34a63; color: #fff; font-family: "Cairo", sans-serif; font-weight: 800;
+        font-size: .88rem; display: grid; place-items: center;
+      }
+      .rbody { flex: 1; min-width: 0; }
+      .rname { font-family: "Cairo", sans-serif; font-weight: 800; font-size: 1rem; color: #5b2b38; }
+      .rname .rfreq { font-family: "Tajawal", sans-serif; font-weight: 700; font-size: .78rem; color: #b34a63; background: #f9e3e0; border-radius: 999px; padding: 1px 9px; margin-inline-start: 6px; white-space: nowrap; }
+      .rdesc { font-size: .92rem; line-height: 1.65; color: #6d4750; margin-top: 1px; }
+      .rprice { font-size: .83rem; font-weight: 700; color: #5f7d5a; margin-top: 3px; }
+      .weekly-box {
+        margin-top: 18px; background: rgba(255, 255, 255, .65); border: 1.5px dashed #e3a894;
+        border-radius: 14px; padding: 12px 15px;
+      }
+      .weekly-box h4 { margin: 0 0 4px; font-family: "Cairo", sans-serif; font-size: 1rem; font-weight: 800; color: #93334d; }
+      .weekly-box ul { margin: 0; padding-inline-start: 18px; font-size: .92rem; color: #6d4750; line-height: 1.7; }
+      .note-box {
+        margin-top: 12px; background: #fdf3e3; border: 1px solid #ecd9ae; border-radius: 14px;
+        padding: 10px 14px; font-size: .9rem; color: #7a5a1e; line-height: 1.7;
+      }
+      .note-box strong { font-family: "Cairo", sans-serif; }
+      .card-total {
+        margin-top: 16px; text-align: center; font-family: "Cairo", sans-serif; font-weight: 800;
+        color: #93334d; font-size: 1.02rem;
+      }
+      .card-total small { display: block; font-family: "Tajawal", sans-serif; font-weight: 500; color: #a06a76; font-size: .8rem; margin-top: 2px; }
+      .card-foot { margin-top: 12px; text-align: center; font-size: .78rem; color: #b08a92; }
+
+      .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+      .act {
+        appearance: none; cursor: pointer; font: inherit; font-family: "Cairo", sans-serif; font-weight: 800;
+        font-size: 1rem; border-radius: 999px; padding: 12px 10px; min-height: 50px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        transition: background .15s ease, transform .15s ease;
+      }
+      .act:active { transform: scale(.98); }
+      .act.primary { background: var(--rose); border: 2px solid var(--rose); color: #fff; }
+      .act.primary:hover { background: var(--rose-deep); }
+      .act.ghost { background: var(--surface); border: 2px solid var(--rose); color: var(--rose-deep); }
+      .act.ghost:hover { background: var(--rose-soft); }
+      .toast {
+        margin-top: 12px; text-align: center; font-weight: 700; color: var(--sage);
+        min-height: 1.6em; font-size: .95rem;
+      }
+
+      .tips { margin-top: 34px; }
+      .tips h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; }
+      .tips ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+      .tips li {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 11px 15px; font-size: .97rem; display: flex; gap: 10px;
+      }
+      .tips li .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--peach); margin-top: 11px; }
+      footer { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 16px; }
+      footer p { font-size: .82rem; color: var(--ink-soft); line-height: 1.8; margin: 0 0 8px; }
+    </style>
+  
+    <meta name="description" content="منظّم روتين العناية بالبشرة — اختاري نوع بشرتك ومشاكلك وميزانيتك بالجنيه، واحصلي على روتين صباحي ومسائي خطوة بخطوة في بطاقة جاهزة للحفظ والمشاركة. أداة مجانية تعمل بالكامل في متصفحك.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="منظّم روتين العناية بالبشرة">
+    <meta property="og:description" content="روتين صباحي ومسائي مصمم لنوع بشرتك وميزانيتك — بطاقة جاهزة للحفظ والمشاركة. مجاناً وبدون تسجيل.">
+    <meta name="theme-color" content="#b34a63">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.2c2.9 3.6 6 7.3 6 10.6a6 6 0 1 1-12 0C6 10.5 9.1 6.8 12 3.2Z' fill='%23b34a63'/%3E%3C/svg%3E">
+    <style id="anim-layer">
+      /* ===== Animation layer (site edition) ===== */
+      @keyframes drift1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-40px,30px) scale(1.15); } }
+      @keyframes drift2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(50px,-25px) scale(1.1); } }
+      @keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-9px) rotate(3deg); } }
+      @keyframes shine { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+      @keyframes cardIn { 0% { opacity: 0; transform: translateY(22px) scale(.97); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+      @keyframes pulseGlow { 0%,100% { box-shadow: 0 10px 30px rgba(179,74,99,.28); } 50% { box-shadow: 0 14px 42px rgba(179,74,99,.5); } }
+      body::before, body::after {
+        content: ""; position: fixed; border-radius: 50%; filter: blur(70px);
+        pointer-events: none; z-index: -1; opacity: .5;
+      }
+      body::before { width: 420px; height: 420px; top: -120px; inset-inline-start: -100px;
+        background: radial-gradient(circle, #f6c9d4 0%, rgba(246,201,212,0) 70%); animation: drift1 14s ease-in-out infinite; }
+      body::after { width: 460px; height: 460px; bottom: -160px; inset-inline-end: -120px;
+        background: radial-gradient(circle, #f9e3c8 0%, rgba(249,227,200,0) 70%); animation: drift2 18s ease-in-out infinite; }
+      .hero .drop { animation: bob 4.5s ease-in-out infinite; display: inline-flex; }
+      .hero h1 {
+        background: linear-gradient(90deg, #8e2f47, #b34a63, #d4788c, #b34a63, #8e2f47);
+        background-size: 220% auto; -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; color: transparent; animation: shine 7s linear infinite;
+      }
+      html.anim .step-block, html.anim .tips, html.anim footer, html.anim .cta, html.anim .cta-note {
+        opacity: 0; transform: translateY(20px);
+      }
+      html.anim .inview {
+        opacity: 1 !important; transform: translateY(0) !important;
+        transition: opacity .7s ease, transform .7s cubic-bezier(.22,.8,.32,1) !important;
+      }
+      .cta:not(:disabled) { animation: pulseGlow 2.6s ease-in-out infinite; }
+      #card.pop { animation: cardIn .55s cubic-bezier(.22,.8,.32,1); }
+      .grid > *, .budget-grid > *, .chips > * { transition: transform .18s ease, box-shadow .18s ease, border-color .15s ease, background .15s ease; }
+      .grid > *:hover, .budget-grid > *:hover, .chips > *:hover { transform: translateY(-3px); }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+        html.anim .step-block, html.anim .tips, html.anim footer, html.anim .cta, html.anim .cta-note { opacity: 1; transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <div class="drop" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 3.2c2.9 3.6 6 7.3 6 10.6a6 6 0 1 1-12 0C6 10.5 9.1 6.8 12 3.2Z" fill="#b34a63" opacity=".9"/><path d="M9.2 14.2a2.9 2.9 0 0 0 2 3.4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </div>
+        <h1>منظّم روتين العناية بالبشرة</h1>
+        <p>اختاري نوع بشرتك، وإيه اللي مضايقك، وميزانيتك — ويطلع لك روتين صباحي ومسائي خطوة بخطوة في بطاقة جاهزة للحفظ والمشاركة.</p>
+      </header>
+
+      <section class="step-block" aria-labelledby="h-skin">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h2 id="h-skin">نوع بشرتك إيه؟</h2>
+        </div>
+        <div class="grid" id="skinGrid" role="group" aria-label="نوع البشرة"></div>
+      </section>
+
+      <section class="step-block" aria-labelledby="h-concerns">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h2 id="h-concerns">إيه اللي مضايقك؟</h2>
+          <span class="hint">اختياري — اختاري أي عدد</span>
+        </div>
+        <div class="chips" id="concernChips" role="group" aria-label="مشاكل البشرة"></div>
+      </section>
+
+      <section class="step-block" aria-labelledby="h-budget">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h2 id="h-budget">ميزانيتك كام؟</h2>
+        </div>
+        <div class="budget-grid" id="budgetGrid" role="group" aria-label="الميزانية"></div>
+      </section>
+
+      <button class="cta" id="buildBtn" type="button" disabled>جهّزي روتيني</button>
+      <p class="cta-note" id="ctaNote">اختاري نوع بشرتك الأول عشان نبدأ</p>
+
+      <section id="result" aria-live="polite">
+        <div class="card" id="card"></div>
+        <div class="actions">
+          <button class="act primary" id="downloadBtn" type="button">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4.2-4.2M12 15 7.8 10.8M4.5 19.5h15" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            تحميل البطاقة صورة
+          </button>
+          <button class="act ghost" id="copyBtn" type="button">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            نسخ الروتين نص
+          </button>
+        </div>
+        <p class="toast" id="toast" role="status"></p>
+      </section>
+
+      <section class="tips">
+        <h2>قواعد بسيطة تخلي أي روتين ينجح</h2>
+        <ul>
+          <li><span class="dot"></span><span><strong>منتج جديد واحد في كل مرة:</strong> جرّبي كل منتج جديد لوحده أسبوعين على الأقل قبل ما تضيفي غيره، عشان تعرفي إيه اللي نفعك وإيه اللي تعبك.</span></li>
+          <li><span class="dot"></span><span><strong>اختبار الحساسية أولاً:</strong> أي منتج جديد يتحط على منطقة صغيرة (ورا الأذن أو على خط الفك) ٣ أيام قبل استخدامه على وشك كله.</span></li>
+          <li><span class="dot"></span><span><strong>واقي الشمس كل يوم:</strong> هو أهم خطوة ضد التصبغات وعلامات التقدم في السن — حتى في الأيام الغائمة، ويتجدد كل ساعتين لو برّه البيت.</span></li>
+          <li><span class="dot"></span><span><strong>الصبر جزء من الروتين:</strong> أغلب المنتجات بتحتاج من ٦ لـ ١٢ أسبوع من الاستخدام المنتظم عشان تظهر نتيجتها الحقيقية.</span></li>
+        </ul>
+      </section>
+
+      <footer>
+        <p><strong>عن الأسعار:</strong> كل الأسعار اللي في البطاقة نطاقات تقريبية استرشادية من السوق المصري، وممكن تختلف حسب المكان والعروض وتوقيت الشراء — اتأكدي من السعر الحالي قبل ما تشتري.</p>
+        <p><strong>إخلاء مسؤولية:</strong> الأداة دي للتوعية العامة وتنظيم الروتين اليومي فقط، ومش بديل عن استشارة طبيب جلدية. لو عندك حبوب ملتهبة ومؤلمة، أو حساسية شديدة، أو أي مشكلة جلدية مستمرة، راجعي طبيب جلدية قبل ما تبدئي أي منتج علاجي.</p>
+      </footer>
+    </main>
+
+    <script>
+      "use strict";
+
+      /* ---------------- Data ---------------- */
+      var SKINS = [
+        { id: "oily", name: "دهنية", desc: "لمعان ومسام ظاهرة، خصوصاً الجبهة والأنف" },
+        { id: "dry", name: "جافة", desc: "شدّ وقشور وملمس خشن أحياناً" },
+        { id: "combo", name: "مختلطة", desc: "دهنية في الجبهة والأنف، وعادية أو جافة في الخدود" },
+        { id: "sensitive", name: "حساسة", desc: "بتحمرّ وتلتهب بسرعة من منتجات كتير" },
+        { id: "normal", name: "عادية", desc: "متوازنة، لا دهنية زيادة ولا جافة" }
+      ];
+      var CONCERNS = [
+        { id: "acne", name: "حبوب" },
+        { id: "dryness", name: "جفاف" },
+        { id: "pigment", name: "تصبغات" },
+        { id: "pores", name: "مسام واسعة" },
+        { id: "redness", name: "حساسية واحمرار" }
+      ];
+      var BUDGETS = [
+        { id: "eco", name: "اقتصادية", desc: "منتجات صيدلية أساسية بأسعار في المتناول" },
+        { id: "mid", name: "متوسطة", desc: "توازن بين الجودة والسعر" },
+        { id: "premium", name: "مميزة", desc: "منتجات طبية ومستوردة بتركيزات أعلى" }
+      ];
+      /* نطاقات أسعار تقريبية استرشادية بالجنيه المصري لكل فئة منتج */
+      var PRICES = {
+        eco:     { cleanser: [60, 150],  micellar: [80, 180],  toner: [70, 170],  serum: [120, 300],  moisturizer: [90, 220],  sunscreen: [180, 380],  treatment: [100, 260],  mask: [60, 160],  nightCream: [120, 280] },
+        mid:     { cleanser: [150, 320], micellar: [180, 350], toner: [170, 380], serum: [300, 650],  moisturizer: [220, 480], sunscreen: [380, 700],  treatment: [250, 500],  mask: [160, 350], nightCream: [280, 600] },
+        premium: { cleanser: [320, 700], micellar: [350, 700], toner: [380, 800], serum: [650, 1500], moisturizer: [480, 1100], sunscreen: [700, 1400], treatment: [500, 1100], mask: [350, 800], nightCream: [600, 1300] }
+      };
+      var CAT_NAMES = {
+        cleanser: "غسول", micellar: "ماء ميسيلار / زيت تنظيف", toner: "تونر",
+        serum: "سيروم", moisturizer: "مرطب", sunscreen: "واقي شمس",
+        treatment: "منتج علاجي", mask: "ماسك", nightCream: "كريم ليلي"
+      };
+
+      /* ---------------- State ---------------- */
+      var state = { skin: null, concerns: {}, budget: "mid", generated: false };
+      var currentRoutine = null;
+
+      /* ---------------- Helpers ---------------- */
+      function $(id) { return document.getElementById(id); }
+      function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+      function priceText(range) { return fmt(range[0]) + "–" + fmt(range[1]) + " جنيه"; }
+      function skinName(id) { for (var i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) return SKINS[i].name; return ""; }
+      function budgetName(id) { for (var i = 0; i < BUDGETS.length; i++) if (BUDGETS[i].id === id) return BUDGETS[i].name; return ""; }
+      function has(id) { return !!state.concerns[id]; }
+      function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+      /* ---------------- Routine builder ---------------- */
+      function buildRoutine() {
+        var skin = state.skin, P = PRICES[state.budget];
+        var gentle = (skin === "sensitive" || has("redness"));
+        var morning = [], evening = [], weekly = [], notes = [];
+
+        /* --- وصف الغسول حسب نوع البشرة --- */
+        var cleanserDesc = {
+          oily: "غسول جل أو رغوي لطيف يقلل اللمعان والدهون الزيادة من غير ما ينشّف البشرة أو يشدّها.",
+          dry: "غسول كريمي أو حليبي مرطّب، من غير رغوة قوية ولا عطور — البشرة الجافة بتتعب من الغسولات الناشفة.",
+          combo: "غسول جل لطيف ومتوازن: ينضّف المنطقة الدهنية (الجبهة والأنف) من غير ما ينشّف الخدود.",
+          sensitive: "غسول لطيف جداً خالٍ من العطور والكحول، ويتغسل بماء فاتر بس — الماء السخن بيزوّد الاحمرار.",
+          normal: "غسول لطيف متوازن الحموضة ينضّف من غير ما يخلّ بتوازن البشرة."
+        }[skin];
+        if (has("acne") && !gentle) cleanserDesc += " لو لقيتي نسخة بحمض الساليسيليك بتركيز بسيط هتكون أنسب للحبوب.";
+        if (skin === "dry" || skin === "sensitive") cleanserDesc += " الصبح ممكن تكتفي بشطف وشك بالماء الفاتر لو حاسة بشدّ بعد الغسول.";
+
+        var moisturizerDesc = {
+          oily: "مرطب جل أو لوشن خفيف خالٍ من الزيوت (Oil-Free) — البشرة الدهنية محتاجة ترطيب برضه، بس بملمس خفيف ما يسدّش المسام.",
+          dry: "كريم مرطب غني فيه سيراميد أو زبدة شيا، يتحط على بشرة رطبة شوية عشان يحبس الترطيب جوّه.",
+          combo: "مرطب خفيف إلى متوسط: طبقة أخف على المنطقة الدهنية وطبقة أتقل شوية على الخدود لو ناشفة.",
+          sensitive: "مرطب مهدّئ خالٍ من العطور، فيه بانثينول أو سيراميد لدعم حاجز البشرة.",
+          normal: "مرطب متوازن بملمس مريح، صيفاً اختاري الأخف وشتاءً الأتقل شوية."
+        }[skin];
+
+        var sunscreenDesc = "واقي شمس واسع الطيف SPF 50 على الأقل — مقدار خطّين على صباعين للوش والرقبة، قبل الخروج بربع ساعة، ويتجدد كل ساعتين لو برّه البيت.";
+        if (skin === "oily" || skin === "combo") sunscreenDesc += " اختاري قوام فلويد أو جل بلمسة مطفية (Matte) عشان ما يزوّدش اللمعان.";
+        if (skin === "dry") sunscreenDesc += " القوام الكريمي المرطّب هيكون أريح لبشرتك.";
+        if (gentle) sunscreenDesc += " لو بشرتك بتتلسع من الواقيات الكيميائية، جرّبي واقي فيزيائي (معدني) بزنك أوكسيد.";
+
+        /* ===== الصباح ===== */
+        morning.push({ cat: "cleanser", name: "الغسول", freq: "يومياً", desc: cleanserDesc });
+
+        if (skin === "oily" || skin === "combo" || has("pores")) {
+          morning.push({ cat: "toner", name: "تونر موازن", freq: "اختياري", desc: "تونر من غير كحول يساعد يوازن الدهون ويجهّز البشرة للي بعده. خطوة اختيارية — لو بشرتك مرتاحة من غيره، تخطّيه عادي." });
+        } else if (has("dryness") || skin === "dry") {
+          morning.push({ cat: "toner", name: "تونر مرطّب", freq: "اختياري", desc: "تونر مرطّب (إسنس خفيف) يدي طبقة ترطيب إضافية قبل السيروم. اختياري، ومفيد أكتر في الشتاء." });
+        }
+
+        var amSerum = null;
+        if (has("pigment")) amSerum = { cat: "serum", name: "سيروم فيتامين C", freq: "يومياً", desc: "سيروم فيتامين C الصبح: يساعد على توحيد لون البشرة وتفتيح التصبغات تدريجياً، وبيزوّد فعالية واقي الشمس. ابدئي بتركيز منخفض وزوّدي بالتدريج." };
+        else if (has("dryness") || skin === "dry") amSerum = { cat: "serum", name: "سيروم حمض الهيالورونيك", freq: "يومياً", desc: "سيروم هيالورونيك أسيد على بشرة رطبة شوية (منديّة بالماء): بيشدّ الماء للبشرة وبيقلل الشدّ والجفاف طول اليوم." };
+        else if (has("pores") || has("acne")) amSerum = { cat: "serum", name: "سيروم نياسيناميد", freq: "يومياً", desc: "سيروم نياسيناميد: بينظّم إفراز الدهون، وبيساعد مع الوقت على تصغير مظهر المسام الواسعة وتهدئة الحبوب." };
+        else if (gentle) amSerum = { cat: "serum", name: "سيروم مهدّئ", freq: "يومياً", desc: "سيروم مهدّئ فيه بانثينول أو سنتيلا: بيقلل الاحمرار وبيدعم حاجز البشرة قبل المرطب." };
+        if (amSerum) morning.push(amSerum);
+
+        morning.push({ cat: "moisturizer", name: "المرطب", freq: "يومياً", desc: moisturizerDesc });
+        morning.push({ cat: "sunscreen", name: "واقي الشمس", freq: "يومياً", desc: sunscreenDesc });
+
+        /* ===== المساء ===== */
+        evening.push({ cat: "micellar", name: "إزالة المكياج وواقي الشمس", freq: "يومياً", desc: "ماء ميسيلار على قطنة، أو زيت/بلسم تنظيف لو حاطة مكياج تقيل: بيشيل واقي الشمس والمكياج قبل الغسول عشان البشرة تتنضف بجد. لو يومك كان في البيت ومن غير مكياج، الخطوة دي اختيارية." });
+        evening.push({ cat: "cleanser", name: "الغسول", freq: "يومياً", desc: cleanserDesc });
+
+        var pmTreatments = [];
+        if (has("acne")) pmTreatments.push({ cat: "treatment", name: "علاج الحبوب (حمض الساليسيليك)", freq: "ابدئي ليلتين أسبوعياً", desc: "منتج بحمض الساليسيليك (BHA) على بشرة ناشفة تماماً: بينضّف المسام من جوّه وبيساعد على تقليل الحبوب والرؤوس السوداء. ابدئي ليلتين في الأسبوع وزوّدي بالتدريج حسب تحمّل بشرتك، ومتجمعيهوش في نفس الليلة مع مقشّرات تانية." });
+        if (has("pigment")) pmTreatments.push({ cat: "serum", name: "سيروم تفتيح ليلي", freq: "يومياً بالتدريج", desc: "سيروم ليلي بمكوّنات مفتّحة لطيفة زي النياسيناميد أو الألفا أربوتين أو حمض الكوجيك: بيشتغل على التصبغات والبقع بالتدريج مع الانتظام وواقي الشمس الصبح." });
+        if (has("pores") && !has("acne")) pmTreatments.push({ cat: "treatment", name: "مقشّر كيميائي لطيف", freq: "مرة أسبوعياً", desc: "مقشّر كيميائي لطيف (أحماض AHA/BHA بتركيز منخفض) مرة واحدة أسبوعياً: بيشيل الخلايا الميتة اللي بتوسّع مظهر المسام. مفيش فرك ولا سكراب خشن." });
+        if (has("dryness") || skin === "dry") pmTreatments.push({ cat: "serum", name: "سيروم ترطيب ليلي", freq: "يومياً", desc: "سيروم مرطّب (هيالورونيك أو سيراميد) قبل الكريم الليلي: الليل هو وقت الترميم، والترطيب العميق بيفرق مع الجفاف والشدّ." });
+        if (gentle) pmTreatments.push({ cat: "serum", name: "سيروم مرمّم لحاجز البشرة", freq: "يومياً", desc: "سيروم مهدّئ ومرمّم فيه سيراميد أو بانثينول أو سنتيلا: بيقوّي حاجز البشرة وبيقلل الاحمرار واللسعات مع الوقت." });
+        pmTreatments = pmTreatments.slice(0, 2);
+        if (!pmTreatments.length) pmTreatments.push({ cat: "treatment", name: "تقشير لطيف أسبوعي", freq: "مرة أسبوعياً", desc: "مرة واحدة في الأسبوع استخدمي مقشّر كيميائي لطيف بدل أي خطوة علاجية: بيجدّد سطح البشرة ويديها نضارة، وباقي الليالي خليها ترطيب وترميم بس." });
+        for (var i = 0; i < pmTreatments.length; i++) evening.push(pmTreatments[i]);
+        if (pmTreatments.length === 2) notes.push("عندك خطوتين علاجيتين بالليل: بدّلي بينهم ليلة وليلة بدل ما تحطي الاتنين في نفس الليلة، كده بشرتك تستفيد من غير ما تتهيّج.");
+        if (gentle && has("acne")) notes.push("بشرتك حساسة وعندك حبوب: ابدئي أي منتج علاجي مرة واحدة أسبوعياً وبتركيز منخفض، ولو الحبوب ملتهبة أو مؤلمة راجعي طبيب جلدية قبل أي علاج منزلي.");
+
+        evening.push({ cat: "nightCream", name: "كريم الليل", freq: "يومياً", desc: (skin === "oily" || skin === "combo")
+          ? "نفس مرطب الصبح أو نسخة ليلية أتقل شوية على الخدود بس. البشرة الدهنية مش محتاجة كريم تقيل على كل الوش."
+          : "كريم ليلي أتقل من مرطب الصبح يقفل الروتين ويحبس الترطيب طول الليل — أهم خطوة للبشرة الجافة والحساسة." });
+
+        /* ===== أسبوعي ===== */
+        if (skin === "oily" || skin === "combo" || has("pores") || has("acne")) weekly.push("ماسك طيني ١٠ دقائق على المنطقة الدهنية أو الوش كله لو دهني — بيمتص الدهون الزيادة وبينضّف المسام.");
+        if (has("dryness") || skin === "dry") weekly.push("ماسك ترطيب كريمي أو شيت ماسك مرطّب مرة أسبوعياً بعد الغسول وقبل الكريم الليلي.");
+        if (gentle) weekly.push("أيام الحساسية والاحمرار: كمادات ماء فاتر ومرطب مهدّئ بس، ووقّفي أي مقشّرات لحد ما بشرتك تهدى.");
+        if (!weekly.length) weekly.push("شيت ماسك مرطّب أو ماسك مهدّئ مرة أسبوعياً كجلسة دلع سريعة لبشرتك.");
+        weekly.push("غيّري كيس المخدة مرة أسبوعياً على الأقل — بيقلل انتقال الدهون والبكتيريا لوشك وانتي نايمة.");
+
+        /* ===== التكلفة التقديرية ===== */
+        var seen = {}, totalMin = 0, totalMax = 0;
+        var allSteps = morning.concat(evening);
+        for (var j = 0; j < allSteps.length; j++) {
+          var key = allSteps[j].cat + "|" + allSteps[j].name;
+          if (seen[key]) continue;
+          seen[key] = true;
+          var r = P[allSteps[j].cat];
+          totalMin += r[0]; totalMax += r[1];
+        }
+        var maskRange = null;
+        if (skin === "oily" || skin === "combo" || has("pores") || has("acne") || has("dryness") || skin === "dry") {
+          maskRange = P.mask; totalMin += maskRange[0]; totalMax += maskRange[1];
+        }
+
+        return {
+          skin: state.skin, budget: state.budget,
+          concerns: CONCERNS.filter(function (c) { return has(c.id); }).map(function (c) { return c.name; }),
+          morning: morning, evening: evening, weekly: weekly, notes: notes,
+          total: [totalMin, totalMax], prices: P
+        };
+      }
+
+      /* ---------------- Render options ---------------- */
+      function renderOptions() {
+        var sg = $("skinGrid");
+        SKINS.forEach(function (s) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "opt"; b.setAttribute("aria-pressed", "false");
+          b.innerHTML = '<span class="opt-name">' + esc(s.name) + '</span><span class="opt-desc">' + esc(s.desc) + "</span>";
+          b.addEventListener("click", function () {
+            state.skin = s.id;
+            var kids = sg.children;
+            for (var i = 0; i < kids.length; i++) kids[i].setAttribute("aria-pressed", "false");
+            b.setAttribute("aria-pressed", "true");
+            $("buildBtn").disabled = false;
+            $("ctaNote").textContent = "جاهزة؟ دوسي الزر ويطلع لك روتينك";
+            if (state.generated) generate(false);
+          });
+          sg.appendChild(b);
+        });
+
+        var cc = $("concernChips");
+        CONCERNS.forEach(function (c) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", "false");
+          b.textContent = c.name;
+          b.addEventListener("click", function () {
+            state.concerns[c.id] = !state.concerns[c.id];
+            b.setAttribute("aria-pressed", state.concerns[c.id] ? "true" : "false");
+            if (state.generated) generate(false);
+          });
+          cc.appendChild(b);
+        });
+
+        var bg = $("budgetGrid");
+        BUDGETS.forEach(function (bd) {
+          var core = ["cleanser", "serum", "moisturizer", "sunscreen"];
+          var mn = 0, mx = 0;
+          core.forEach(function (k) { mn += PRICES[bd.id][k][0]; mx += PRICES[bd.id][k][1]; });
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "opt"; b.setAttribute("aria-pressed", bd.id === state.budget ? "true" : "false");
+          b.innerHTML = '<span class="opt-name">' + esc(bd.name) + '</span><span class="opt-desc">' + esc(bd.desc) + "<br>الأساسيات الأربعة: حوالي " + fmt(mn) + "–" + fmt(mx) + " جنيه</span>";
+          b.addEventListener("click", function () {
+            state.budget = bd.id;
+            var kids = bg.children;
+            for (var i = 0; i < kids.length; i++) kids[i].setAttribute("aria-pressed", "false");
+            b.setAttribute("aria-pressed", "true");
+            if (state.generated) generate(false);
+          });
+          bg.appendChild(b);
+        });
+      }
+
+      /* ---------------- Render card ---------------- */
+      var SUN_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="#e8907c"/><g stroke="#e8907c" stroke-width="2" stroke-linecap="round"><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></g></svg>';
+      var MOON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.8A8.4 8.4 0 1 1 9.2 4a6.8 6.8 0 0 0 10.8 10.8Z" fill="#93334d"/></svg>';
+      var SPARK_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z" fill="#c08a3e"/></svg>';
+
+      function stepHTML(step, idx, P) {
+        return '<li><span class="rnum">' + (idx + 1) + '</span><div class="rbody">' +
+          '<div class="rname">' + esc(step.name) + '<span class="rfreq">' + esc(step.freq) + "</span></div>" +
+          '<div class="rdesc">' + esc(step.desc) + "</div>" +
+          '<div class="rprice">السعر التقريبي: ' + priceText(P[step.cat]) + "</div>" +
+          "</div></li>";
+      }
+      function sectionHTML(title, icon, freq, steps, P) {
+        var items = steps.map(function (s, i) { return stepHTML(s, i, P); }).join("");
+        return '<div class="card-sec"><div class="card-sec-head"><span class="ic">' + icon + "</span><h3>" + title +
+          '</h3><span class="freq">' + freq + '</span></div><ol class="rsteps">' + items + "</ol></div>";
+      }
+
+      function renderCard(r) {
+        var P = r.prices;
+        var meta = ["بشرة " + skinName(r.skin), "ميزانية " + budgetName(r.budget)];
+        r.concerns.forEach(function (c) { meta.push(c); });
+        var html = '<div class="card-top"><h2 class="card-title">روتيني للعناية بالبشرة</h2><div class="card-meta">' +
+          meta.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + "</div></div>";
+        html += sectionHTML("روتين الصباح", SUN_SVG, "كل يوم", r.morning, P);
+        html += sectionHTML("روتين المساء", MOON_SVG, "كل ليلة", r.evening, P);
+        html += '<div class="weekly-box"><h4>' + SPARK_SVG + ' مرة أو مرتين أسبوعياً</h4><ul>' +
+          r.weekly.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul></div>";
+        r.notes.forEach(function (n) {
+          html += '<div class="note-box"><strong>ملحوظة مهمة:</strong> ' + esc(n) + "</div>";
+        });
+        html += '<div class="card-total">التكلفة التقديرية للروتين كامل: ' + priceText(r.total) +
+          "<small>أسعار استرشادية تقريبية من السوق المصري — تختلف حسب المكان والعروض</small></div>";
+        html += '<div class="card-foot">صُنعت بمنظّم روتين العناية بالبشرة — للتوعية العامة وليست بديلاً عن طبيب الجلدية</div>';
+        $("card").innerHTML = html;
+      }
+
+      /* ---------------- Plain text version ---------------- */
+      function routineText(r) {
+        var P = r.prices;
+        var lines = [];
+        lines.push("روتين العناية بالبشرة — بشرة " + skinName(r.skin) + " | ميزانية " + budgetName(r.budget));
+        if (r.concerns.length) lines.push("التركيز على: " + r.concerns.join("، "));
+        lines.push("");
+        lines.push("— روتين الصباح —");
+        r.morning.forEach(function (s, i) { lines.push((i + 1) + ". " + s.name + " (" + s.freq + "): " + s.desc + " [تقريباً " + priceText(P[s.cat]) + "]"); });
+        lines.push("");
+        lines.push("— روتين المساء —");
+        r.evening.forEach(function (s, i) { lines.push((i + 1) + ". " + s.name + " (" + s.freq + "): " + s.desc + " [تقريباً " + priceText(P[s.cat]) + "]"); });
+        lines.push("");
+        lines.push("— مرة أو مرتين أسبوعياً —");
+        r.weekly.forEach(function (w) { lines.push("• " + w); });
+        r.notes.forEach(function (n) { lines.push(""); lines.push("ملحوظة: " + n); });
+        lines.push("");
+        lines.push("التكلفة التقديرية للروتين كامل: " + priceText(r.total) + " (أسعار استرشادية تقريبية من السوق المصري، تختلف حسب المكان والعروض).");
+        lines.push("للتوعية العامة فقط — ليست بديلاً عن استشارة طبيب جلدية.");
+        return lines.join("\n");
+      }
+
+      /* ---------------- Generate ---------------- */
+      function generate(scroll) {
+        currentRoutine = buildRoutine();
+        renderCard(currentRoutine);
+        $("result").classList.add("show");
+        state.generated = true;
+        $("buildBtn").textContent = "حدّثي روتيني";
+        $("ctaNote").textContent = "غيّري أي اختيار فوق وهيتحدّث الروتين تلقائياً";
+        if (scroll) $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      /* ---------------- Canvas PNG renderer ---------------- */
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+      function wrapLines(ctx, text, maxW) {
+        var words = text.split(/\s+/), lines = [], cur = "";
+        for (var i = 0; i < words.length; i++) {
+          var test = cur ? cur + " " + words[i] : words[i];
+          if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = words[i]; }
+          else cur = test;
+        }
+        if (cur) lines.push(cur);
+        return lines;
+      }
+
+      function drawCardPNG(r) {
+        var W = 1080, PAD = 72, CW = W - PAD * 2;
+        var P = r.prices;
+        var meas = document.createElement("canvas").getContext("2d");
+
+        function measure() {
+          var h = 64; /* top padding */
+          meas.font = "900 52px Cairo, Tajawal, sans-serif";
+          h += 66;
+          h += 52; /* meta */
+          function sec(steps) {
+            h += 78; /* section head */
+            steps.forEach(function (s) {
+              meas.font = "800 33px Cairo, Tajawal, sans-serif";
+              var nameLines = wrapLines(meas, s.name + "  ·  " + s.freq, CW - 90);
+              meas.font = "400 29px Tajawal, sans-serif";
+              var descLines = wrapLines(meas, s.desc, CW - 90);
+              h += Math.max(1, nameLines.length) * 44 + descLines.length * 42 + 40 + 34;
+            });
+            h += 18;
+          }
+          sec(r.morning); sec(r.evening);
+          meas.font = "400 29px Tajawal, sans-serif";
+          h += 66;
+          r.weekly.forEach(function (w) { h += wrapLines(meas, "• " + w, CW - 56).length * 42 + 4; });
+          h += 30;
+          r.notes.forEach(function (n) {
+            h += wrapLines(meas, "ملحوظة مهمة: " + n, CW - 56).length * 42 + 36;
+          });
+          h += 120; /* total + foot */
+          return h;
+        }
+
+        var H = measure();
+        var canvas = document.createElement("canvas");
+        canvas.width = W; canvas.height = H;
+        var ctx = canvas.getContext("2d");
+        ctx.direction = "rtl"; ctx.textBaseline = "top";
+
+        var grad = ctx.createLinearGradient(0, 0, W * 0.3, H);
+        grad.addColorStop(0, "#fff8f5"); grad.addColorStop(0.55, "#fdeeea"); grad.addColorStop(1, "#fbe7e1");
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "rgba(232,144,124,.16)";
+        ctx.beginPath(); ctx.arc(60, 40, 170, 0, 7); ctx.fill();
+        ctx.fillStyle = "rgba(179,74,99,.10)";
+        ctx.beginPath(); ctx.arc(W - 40, H - 30, 120, 0, 7); ctx.fill();
+
+        var y = 56, RX = W - PAD; /* right edge (RTL start) */
+
+        ctx.fillStyle = "#93334d";
+        ctx.font = "900 52px Cairo, Tajawal, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("روتيني للعناية بالبشرة", W / 2, y);
+        y += 74;
+
+        var meta = ["بشرة " + skinName(r.skin), "ميزانية " + budgetName(r.budget)].concat(r.concerns);
+        ctx.font = "700 27px Tajawal, sans-serif";
+        var widths = meta.map(function (m) { return ctx.measureText(m).width + 44; });
+        var totalW = widths.reduce(function (a, b) { return a + b; }, 0) + (meta.length - 1) * 12;
+        var startX = W / 2 + totalW / 2;
+        var cx = startX;
+        ctx.textAlign = "right";
+        meta.forEach(function (m, i) {
+          var w = widths[i];
+          ctx.fillStyle = "#ffffff";
+          roundRect(ctx, cx - w, y, w, 46, 23); ctx.fill();
+          ctx.strokeStyle = "#f0d0c8"; ctx.lineWidth = 2; roundRect(ctx, cx - w, y, w, 46, 23); ctx.stroke();
+          ctx.fillStyle = "#8a4356";
+          ctx.fillText(m, cx - 22, y + 8);
+          cx -= w + 12;
+        });
+        y += 76;
+
+        function drawSection(title, steps, dotColor) {
+          ctx.fillStyle = dotColor;
+          ctx.beginPath(); ctx.arc(RX - 20, y + 22, 20, 0, 7); ctx.fill();
+          ctx.fillStyle = "#93334d";
+          ctx.font = "800 40px Cairo, Tajawal, sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillText(title, RX - 56, y);
+          y += 72;
+          steps.forEach(function (s, idx) {
+            ctx.font = "800 33px Cairo, Tajawal, sans-serif";
+            var nameLines = wrapLines(ctx, s.name + "  ·  " + s.freq, CW - 90);
+            ctx.font = "400 29px Tajawal, sans-serif";
+            var descLines = wrapLines(ctx, s.desc, CW - 90);
+            var boxH = nameLines.length * 44 + descLines.length * 42 + 40 + 32;
+            ctx.fillStyle = "rgba(255,255,255,.82)";
+            roundRect(ctx, PAD, y, CW, boxH, 20); ctx.fill();
+            ctx.strokeStyle = "#f3d8d1"; ctx.lineWidth = 2;
+            roundRect(ctx, PAD, y, CW, boxH, 20); ctx.stroke();
+            /* number badge */
+            ctx.fillStyle = "#b34a63";
+            ctx.beginPath(); ctx.arc(RX - 34, y + 40, 24, 0, 7); ctx.fill();
+            ctx.fillStyle = "#fff"; ctx.font = "800 27px Cairo, sans-serif"; ctx.textAlign = "center";
+            ctx.fillText(String(idx + 1), RX - 34, y + 26);
+            ctx.textAlign = "right";
+            var ty = y + 18, tx = RX - 76;
+            ctx.fillStyle = "#5b2b38"; ctx.font = "800 33px Cairo, Tajawal, sans-serif";
+            nameLines.forEach(function (ln) { ctx.fillText(ln, tx, ty); ty += 44; });
+            ctx.fillStyle = "#6d4750"; ctx.font = "400 29px Tajawal, sans-serif";
+            descLines.forEach(function (ln) { ctx.fillText(ln, tx, ty); ty += 42; });
+            ctx.fillStyle = "#5f7d5a"; ctx.font = "700 26px Tajawal, sans-serif";
+            ctx.fillText("السعر التقريبي: " + priceText(P[s.cat]), tx, ty + 2);
+            y += boxH + 14;
+          });
+          y += 10;
+        }
+        drawSection("روتين الصباح", r.morning, "#e8907c");
+        drawSection("روتين المساء", r.evening, "#93334d");
+
+        /* weekly box */
+        ctx.font = "400 29px Tajawal, sans-serif";
+        var weeklyLines = [];
+        r.weekly.forEach(function (w) { weeklyLines = weeklyLines.concat(wrapLines(ctx, "• " + w, CW - 56)); });
+        var wH = 58 + weeklyLines.length * 42 + 18;
+        ctx.fillStyle = "rgba(255,255,255,.6)";
+        roundRect(ctx, PAD, y, CW, wH, 20); ctx.fill();
+        ctx.strokeStyle = "#e3a894"; ctx.lineWidth = 2.5; ctx.setLineDash([10, 7]);
+        roundRect(ctx, PAD, y, CW, wH, 20); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = "#93334d"; ctx.font = "800 33px Cairo, Tajawal, sans-serif"; ctx.textAlign = "right";
+        ctx.fillText("مرة أو مرتين أسبوعياً", RX - 26, y + 14);
+        ctx.fillStyle = "#6d4750"; ctx.font = "400 29px Tajawal, sans-serif";
+        var wy = y + 60;
+        weeklyLines.forEach(function (ln) { ctx.fillText(ln, RX - 26, wy); wy += 42; });
+        y += wH + 16;
+
+        r.notes.forEach(function (n) {
+          ctx.font = "400 29px Tajawal, sans-serif";
+          var nl = wrapLines(ctx, "ملحوظة مهمة: " + n, CW - 56);
+          var nH = nl.length * 42 + 28;
+          ctx.fillStyle = "#fdf3e3"; roundRect(ctx, PAD, y, CW, nH, 18); ctx.fill();
+          ctx.strokeStyle = "#ecd9ae"; ctx.lineWidth = 2; roundRect(ctx, PAD, y, CW, nH, 18); ctx.stroke();
+          ctx.fillStyle = "#7a5a1e";
+          var ny = y + 14;
+          nl.forEach(function (ln) { ctx.fillText(ln, RX - 26, ny); ny += 42; });
+          y += nH + 14;
+        });
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#93334d"; ctx.font = "800 36px Cairo, Tajawal, sans-serif";
+        ctx.fillText("التكلفة التقديرية للروتين كامل: " + priceText(r.total), W / 2, y + 8);
+        ctx.fillStyle = "#a06a76"; ctx.font = "500 25px Tajawal, sans-serif";
+        ctx.fillText("أسعار استرشادية تقريبية من السوق المصري — تختلف حسب المكان والعروض", W / 2, y + 56);
+        ctx.fillStyle = "#b08a92"; ctx.font = "400 24px Tajawal, sans-serif";
+        ctx.fillText("صُنعت بمنظّم روتين العناية بالبشرة — للتوعية العامة وليست بديلاً عن طبيب الجلدية", W / 2, y + 94);
+        return canvas;
+      }
+
+      /* ---------------- Actions ---------------- */
+      function toast(msg) {
+        var t = $("toast");
+        t.textContent = msg;
+        setTimeout(function () { if (t.textContent === msg) t.textContent = ""; }, 3500);
+      }
+
+      function init() {
+        renderOptions();
+        $("buildBtn").addEventListener("click", function () { generate(true); });
+        $("copyBtn").addEventListener("click", function () {
+          if (!currentRoutine) return;
+          var text = routineText(currentRoutine);
+          function done() { toast("اتنسخ الروتين — الصقيه في أي مكان تحبيه"); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+          } else { fallbackCopy(text); done(); }
+        });
+        $("downloadBtn").addEventListener("click", function () {
+          if (!currentRoutine) return;
+          var btn = $("downloadBtn");
+          btn.disabled = true;
+          function finish() { btn.disabled = false; }
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(function () { doDownload(); finish(); });
+          } else { doDownload(); finish(); }
+          function doDownload() {
+            try {
+              var canvas = drawCardPNG(currentRoutine);
+              if (canvas.toBlob) {
+                canvas.toBlob(function (blob) {
+                  var a = document.createElement("a");
+                  a.href = URL.createObjectURL(blob);
+                  a.download = "skincare-routine.png";
+                  document.body.appendChild(a); a.click();
+                  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+                  toast("اتحمّلت البطاقة — شاركيها مع صاحباتك");
+                }, "image/png");
+              } else {
+                var a2 = document.createElement("a");
+                a2.href = canvas.toDataURL("image/png");
+                a2.download = "skincare-routine.png";
+                document.body.appendChild(a2); a2.click(); a2.remove();
+                toast("اتحمّلت البطاقة — شاركيها مع صاحباتك");
+              }
+            } catch (e) {
+              toast("معلش، التحميل ما نفعش على المتصفح ده — جرّبي نسخ الروتين نص بدلها");
+            }
+          }
+        });
+      }
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        ta.remove();
+      }
+      init();
+    </script>
+  
+    <script>
+      // ===== Animation layer (site edition) =====
+      (function () {
+        document.documentElement.classList.add('anim');
+        var targets = document.querySelectorAll('.step-block, .tips, footer, .cta, .cta-note');
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { e.target.classList.add('inview'); io.unobserve(e.target); }
+            });
+          }, { threshold: 0.12 });
+          targets.forEach(function (el, i) {
+            el.style.transitionDelay = Math.min(i * 90, 270) + 'ms';
+            io.observe(el);
+          });
+        } else {
+          targets.forEach(function (el) { el.classList.add('inview'); });
+        }
+        var card = document.getElementById('card');
+        if (card && 'MutationObserver' in window) {
+          new MutationObserver(function () {
+            card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+          }).observe(card, { childList: true });
+        }
+      })();
+    </script>
+  </body>
+</html>
