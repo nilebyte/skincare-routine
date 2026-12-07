@@ -277,6 +277,77 @@
         html.anim .step-block, html.anim .tips, html.anim footer, html.anim .cta, html.anim .cta-note { opacity: 1; transform: none; }
       }
     </style>
+  <style id="features-layer">
+      /* ===== Features v3: quiz, themes, event plan ===== */
+      .quiz-block .q-text { font-family: "Cairo", sans-serif; font-weight: 800; font-size: 1.08rem; margin: 4px 0 12px; }
+      .quiz-block .q-count { font-size: .82rem; font-weight: 700; opacity: .75; margin-bottom: 6px; }
+      .quiz-block .q-dots { display: flex; gap: 6px; margin-bottom: 14px; }
+      .quiz-block .q-dots i { width: 26px; height: 6px; border-radius: 99px; background: rgba(179,74,99,.18); transition: background .3s; }
+      .quiz-block .q-dots i.on { background: #b34a63; }
+      .quiz-answers { display: grid; gap: 9px; }
+      .quiz-answers .opt { text-align: start; }
+      .quiz-anim { animation: riseIn .45s cubic-bezier(.22,.8,.32,1) both; }
+      .quiz-result { text-align: center; padding: 8px 4px 2px; }
+      .quiz-result .big { font-family: "Cairo", sans-serif; font-size: 1.45rem; font-weight: 900; color: #93334d; margin: 6px 0; }
+      .quiz-result p { line-height: 1.8; }
+      .quiz-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+      .theme-picker { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; flex-wrap: wrap; }
+      .theme-label { font-family: "Cairo", sans-serif; font-weight: 800; font-size: .95rem; }
+      .swatch { width: 38px; height: 38px; border-radius: 50%; border: 2px solid transparent; background: none; cursor: pointer; padding: 3px; transition: transform .18s ease, border-color .18s ease; }
+      .swatch span { display: block; width: 100%; height: 100%; border-radius: 50%; }
+      .swatch:hover { transform: scale(1.12); }
+      .swatch[aria-pressed="true"] { border-color: #93334d; transform: scale(1.08); }
+      /* card themes (screen) */
+      #card.theme-rose { background: linear-gradient(165deg, #fff6f9 0%, #ffe9f1 55%, #ffdfeb 100%); border-color: #f4c3d5; }
+      #card.theme-rose::before { background: rgba(240,140,180,.18); } #card.theme-rose::after { background: rgba(194,42,102,.10); }
+      #card.theme-rose .card-title, #card.theme-rose .card-sec-head h3, #card.theme-rose .weekly-box h4, #card.theme-rose .card-total { color: #b02a5e; }
+      #card.theme-rose .card-meta span { border-color: #f0bfd2; color: #a13a63; }
+      #card.theme-rose .card-sec-head .ic { border-color: #f0bfd2; }
+      #card.theme-rose ol.rsteps li { border-color: #f6cfdd; }
+      #card.theme-rose .rnum { background: #d6336c; }
+      #card.theme-rose .rname { color: #5e2438; }
+      #card.theme-rose .rname .rfreq { color: #c2437a; background: #ffe0ec; }
+      #card.theme-rose .weekly-box { border-color: #eda9c3; }
+      #card.theme-rose .card-sec-head .freq, #card.theme-rose .card-total small { color: #a86a7e; }
+      #card.theme-rose .card-foot { color: #bd93a2; }
+      #card.theme-lavender { background: linear-gradient(165deg, #f8f6ff 0%, #efeafd 55%, #e7defc 100%); border-color: #d8cdf3; }
+      #card.theme-lavender::before { background: rgba(150,120,230,.16); } #card.theme-lavender::after { background: rgba(103,70,168,.10); }
+      #card.theme-lavender .card-title, #card.theme-lavender .card-sec-head h3, #card.theme-lavender .weekly-box h4, #card.theme-lavender .card-total { color: #6746a8; }
+      #card.theme-lavender .card-meta span { border-color: #d3c6f0; color: #62489e; }
+      #card.theme-lavender .card-sec-head .ic { border-color: #d3c6f0; }
+      #card.theme-lavender ol.rsteps li { border-color: #ded2f5; }
+      #card.theme-lavender .rnum { background: #7c5cbf; }
+      #card.theme-lavender .rname { color: #3d2c5e; }
+      #card.theme-lavender .rname .rfreq { color: #6d4ba8; background: #eae2fb; }
+      #card.theme-lavender .weekly-box { border-color: #bda9e8; }
+      #card.theme-lavender .card-sec-head .freq, #card.theme-lavender .card-total small { color: #8a76ad; }
+      #card.theme-lavender .card-foot { color: #a894c4; }
+      #card.theme-beige { background: linear-gradient(165deg, #fdfaf2 0%, #f8efdc 55%, #f3e5c8 100%); border-color: #e7d9b8; }
+      #card.theme-beige::before { background: rgba(220,180,90,.18); } #card.theme-beige::after { background: rgba(138,109,31,.10); }
+      #card.theme-beige .card-title, #card.theme-beige .card-sec-head h3, #card.theme-beige .weekly-box h4, #card.theme-beige .card-total { color: #8a6d1f; }
+      #card.theme-beige .card-meta span { border-color: #e3d3a8; color: #7d641f; }
+      #card.theme-beige .card-sec-head .ic { border-color: #e3d3a8; }
+      #card.theme-beige ol.rsteps li { border-color: #eadfc0; }
+      #card.theme-beige .rnum { background: #a87e1c; }
+      #card.theme-beige .rname { color: #54451c; }
+      #card.theme-beige .rname .rfreq { color: #97771d; background: #f4ead0; }
+      #card.theme-beige .weekly-box { border-color: #d9be7f; }
+      #card.theme-beige .card-sec-head .freq, #card.theme-beige .card-total small { color: #a08c5a; }
+      #card.theme-beige .card-foot { color: #b3a075; }
+      /* event plan */
+      .plan-intro { line-height: 1.85; margin: 2px 0 14px; }
+      .plan-cta { margin-bottom: 6px; }
+      .plan-rules { margin-top: 16px; background: #fdf3e3; border: 1px solid #ecd9ae; color: #7a5a1e; border-radius: 14px; padding: 12px 15px; line-height: 1.8; font-size: .93rem; }
+      .plan-rules strong { font-family: "Cairo", sans-serif; }
+      .plan-timeline { margin-top: 16px; display: grid; gap: 10px; }
+      .plan-day { display: flex; gap: 12px; background: rgba(255,255,255,.55); border: 1px solid rgba(179,74,99,.18); border-radius: 14px; padding: 12px 14px; animation: riseIn .5s cubic-bezier(.22,.8,.32,1) both; }
+      .plan-day:nth-child(2) { animation-delay: .07s; } .plan-day:nth-child(3) { animation-delay: .14s; }
+      .plan-day:nth-child(4) { animation-delay: .21s; } .plan-day:nth-child(5) { animation-delay: .28s; }
+      .plan-day:nth-child(6) { animation-delay: .35s; } .plan-day:nth-child(7) { animation-delay: .42s; }
+      .plan-badge { flex: none; align-self: flex-start; background: #b34a63; color: #fff; font-family: "Cairo", sans-serif; font-weight: 800; font-size: .8rem; border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+      .plan-day p { margin: 0; line-height: 1.8; font-size: .95rem; }
+      .plan-copy { margin-top: 14px; }
+    </style>
   </head>
   <body>
     <main class="wrap">
@@ -287,6 +358,15 @@
         <h1>منظّم روتين العناية بالبشرة</h1>
         <p>اختاري نوع بشرتك، وإيه اللي مضايقك، وميزانيتك — ويطلع لك روتين صباحي ومسائي خطوة بخطوة في بطاقة جاهزة للحفظ والمشاركة.</p>
       </header>
+
+      <section class="step-block quiz-block" aria-labelledby="h-quiz">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">؟</span>
+          <h2 id="h-quiz">مش عارفة نوع بشرتك؟</h2>
+          <span class="hint">اختبار سريع — ٥ أسئلة</span>
+        </div>
+        <div id="quizBox"></div>
+      </section>
 
       <section class="step-block" aria-labelledby="h-skin">
         <div class="step-head">
@@ -317,6 +397,13 @@
       <p class="cta-note" id="ctaNote">اختاري نوع بشرتك الأول عشان نبدأ</p>
 
       <section id="result" aria-live="polite">
+        <div class="theme-picker" id="themePicker">
+          <span class="theme-label">لون بطاقتك:</span>
+          <button type="button" class="swatch" data-theme="plum" aria-pressed="true" title="برقوقي"><span style="background:linear-gradient(135deg,#b34a63,#93334d)"></span></button>
+          <button type="button" class="swatch" data-theme="rose" aria-pressed="false" title="وردي"><span style="background:linear-gradient(135deg,#e5639a,#c22a66)"></span></button>
+          <button type="button" class="swatch" data-theme="lavender" aria-pressed="false" title="موف"><span style="background:linear-gradient(135deg,#9678d6,#6746a8)"></span></button>
+          <button type="button" class="swatch" data-theme="beige" aria-pressed="false" title="بيج دافئ"><span style="background:linear-gradient(135deg,#c9a227,#8a6d1f)"></span></button>
+        </div>
         <div class="card" id="card"></div>
         <div class="actions">
           <button class="act primary" id="downloadBtn" type="button">
@@ -329,6 +416,17 @@
           </button>
         </div>
         <p class="toast" id="toast" role="status"></p>
+      </section>
+
+      <section class="step-block plan-block" aria-labelledby="h-plan">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">٧</span>
+          <h2 id="h-plan">عندك مناسبة قريبة؟</h2>
+          <span class="hint">فرح، خطوبة، أو مناسبة مهمة</span>
+        </div>
+        <p class="plan-intro">خطة ٧ أيام آمنة تجهّز بشرتك للمناسبة من غير مغامرات — أهم قاعدة فيها: مفيش أي منتج جديد من النهاردة لحد يوم المناسبة.</p>
+        <button class="cta plan-cta" id="planBtn" type="button">جهّزي خطة الـ٧ أيام</button>
+        <div id="planOut"></div>
       </section>
 
       <section class="tips">
@@ -640,9 +738,18 @@
         return lines;
       }
 
+      var THEMES = {
+        plum:     { bg0: "#fff8f5", bg1: "#fdeeea", bg2: "#fbe7e1", blob1: "rgba(232,144,124,.16)", blob2: "rgba(179,74,99,.10)", title: "#93334d", metaBorder: "#f0d0c8", metaText: "#8a4356", boxBorder: "#f3d8d1", accent: "#b34a63", name: "#5b2b38", weeklyBorder: "#e3a894", soft: "#a06a76", foot: "#b08a92" },
+        rose:     { bg0: "#fff6f9", bg1: "#ffe9f1", bg2: "#ffdfeb", blob1: "rgba(240,140,180,.18)", blob2: "rgba(194,42,102,.10)", title: "#b02a5e", metaBorder: "#f0bfd2", metaText: "#a13a63", boxBorder: "#f6cfdd", accent: "#d6336c", name: "#5e2438", weeklyBorder: "#eda9c3", soft: "#a86a7e", foot: "#bd93a2" },
+        lavender: { bg0: "#f8f6ff", bg1: "#efeafd", bg2: "#e7defc", blob1: "rgba(150,120,230,.16)", blob2: "rgba(103,70,168,.10)", title: "#6746a8", metaBorder: "#d3c6f0", metaText: "#62489e", boxBorder: "#ded2f5", accent: "#7c5cbf", name: "#3d2c5e", weeklyBorder: "#bda9e8", soft: "#8a76ad", foot: "#a894c4" },
+        beige:    { bg0: "#fdfaf2", bg1: "#f8efdc", bg2: "#f3e5c8", blob1: "rgba(220,180,90,.18)", blob2: "rgba(138,109,31,.10)", title: "#8a6d1f", metaBorder: "#e3d3a8", metaText: "#7d641f", boxBorder: "#eadfc0", accent: "#a87e1c", name: "#54451c", weeklyBorder: "#d9be7f", soft: "#a08c5a", foot: "#b3a075" }
+      };
+      var cardTheme = "plum";
+
       function drawCardPNG(r) {
         var W = 1080, PAD = 72, CW = W - PAD * 2;
         var P = r.prices;
+        var T = THEMES[cardTheme] || THEMES.plum;
         var meas = document.createElement("canvas").getContext("2d");
 
         function measure() {
@@ -680,16 +787,16 @@
         ctx.direction = "rtl"; ctx.textBaseline = "top";
 
         var grad = ctx.createLinearGradient(0, 0, W * 0.3, H);
-        grad.addColorStop(0, "#fff8f5"); grad.addColorStop(0.55, "#fdeeea"); grad.addColorStop(1, "#fbe7e1");
+        grad.addColorStop(0, T.bg0); grad.addColorStop(0.55, T.bg1); grad.addColorStop(1, T.bg2);
         ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = "rgba(232,144,124,.16)";
+        ctx.fillStyle = T.blob1;
         ctx.beginPath(); ctx.arc(60, 40, 170, 0, 7); ctx.fill();
-        ctx.fillStyle = "rgba(179,74,99,.10)";
+        ctx.fillStyle = T.blob2;
         ctx.beginPath(); ctx.arc(W - 40, H - 30, 120, 0, 7); ctx.fill();
 
         var y = 56, RX = W - PAD; /* right edge (RTL start) */
 
-        ctx.fillStyle = "#93334d";
+        ctx.fillStyle = T.title;
         ctx.font = "900 52px Cairo, Tajawal, sans-serif";
         ctx.textAlign = "center";
         ctx.fillText("روتيني للعناية بالبشرة", W / 2, y);
@@ -706,8 +813,8 @@
           var w = widths[i];
           ctx.fillStyle = "#ffffff";
           roundRect(ctx, cx - w, y, w, 46, 23); ctx.fill();
-          ctx.strokeStyle = "#f0d0c8"; ctx.lineWidth = 2; roundRect(ctx, cx - w, y, w, 46, 23); ctx.stroke();
-          ctx.fillStyle = "#8a4356";
+          ctx.strokeStyle = T.metaBorder; ctx.lineWidth = 2; roundRect(ctx, cx - w, y, w, 46, 23); ctx.stroke();
+          ctx.fillStyle = T.metaText;
           ctx.fillText(m, cx - 22, y + 8);
           cx -= w + 12;
         });
@@ -716,7 +823,7 @@
         function drawSection(title, steps, dotColor) {
           ctx.fillStyle = dotColor;
           ctx.beginPath(); ctx.arc(RX - 20, y + 22, 20, 0, 7); ctx.fill();
-          ctx.fillStyle = "#93334d";
+          ctx.fillStyle = T.title;
           ctx.font = "800 40px Cairo, Tajawal, sans-serif";
           ctx.textAlign = "right";
           ctx.fillText(title, RX - 56, y);
@@ -729,16 +836,16 @@
             var boxH = nameLines.length * 44 + descLines.length * 42 + 40 + 32;
             ctx.fillStyle = "rgba(255,255,255,.82)";
             roundRect(ctx, PAD, y, CW, boxH, 20); ctx.fill();
-            ctx.strokeStyle = "#f3d8d1"; ctx.lineWidth = 2;
+            ctx.strokeStyle = T.boxBorder; ctx.lineWidth = 2;
             roundRect(ctx, PAD, y, CW, boxH, 20); ctx.stroke();
             /* number badge */
-            ctx.fillStyle = "#b34a63";
+            ctx.fillStyle = T.accent;
             ctx.beginPath(); ctx.arc(RX - 34, y + 40, 24, 0, 7); ctx.fill();
             ctx.fillStyle = "#fff"; ctx.font = "800 27px Cairo, sans-serif"; ctx.textAlign = "center";
             ctx.fillText(String(idx + 1), RX - 34, y + 26);
             ctx.textAlign = "right";
             var ty = y + 18, tx = RX - 76;
-            ctx.fillStyle = "#5b2b38"; ctx.font = "800 33px Cairo, Tajawal, sans-serif";
+            ctx.fillStyle = T.name; ctx.font = "800 33px Cairo, Tajawal, sans-serif";
             nameLines.forEach(function (ln) { ctx.fillText(ln, tx, ty); ty += 44; });
             ctx.fillStyle = "#6d4750"; ctx.font = "400 29px Tajawal, sans-serif";
             descLines.forEach(function (ln) { ctx.fillText(ln, tx, ty); ty += 42; });
@@ -749,7 +856,7 @@
           y += 10;
         }
         drawSection("روتين الصباح", r.morning, "#e8907c");
-        drawSection("روتين المساء", r.evening, "#93334d");
+        drawSection("روتين المساء", r.evening, T.title);
 
         /* weekly box */
         ctx.font = "400 29px Tajawal, sans-serif";
@@ -758,9 +865,9 @@
         var wH = 58 + weeklyLines.length * 42 + 18;
         ctx.fillStyle = "rgba(255,255,255,.6)";
         roundRect(ctx, PAD, y, CW, wH, 20); ctx.fill();
-        ctx.strokeStyle = "#e3a894"; ctx.lineWidth = 2.5; ctx.setLineDash([10, 7]);
+        ctx.strokeStyle = T.weeklyBorder; ctx.lineWidth = 2.5; ctx.setLineDash([10, 7]);
         roundRect(ctx, PAD, y, CW, wH, 20); ctx.stroke(); ctx.setLineDash([]);
-        ctx.fillStyle = "#93334d"; ctx.font = "800 33px Cairo, Tajawal, sans-serif"; ctx.textAlign = "right";
+        ctx.fillStyle = T.title; ctx.font = "800 33px Cairo, Tajawal, sans-serif"; ctx.textAlign = "right";
         ctx.fillText("مرة أو مرتين أسبوعياً", RX - 26, y + 14);
         ctx.fillStyle = "#6d4750"; ctx.font = "400 29px Tajawal, sans-serif";
         var wy = y + 60;
@@ -780,11 +887,11 @@
         });
 
         ctx.textAlign = "center";
-        ctx.fillStyle = "#93334d"; ctx.font = "800 36px Cairo, Tajawal, sans-serif";
+        ctx.fillStyle = T.title; ctx.font = "800 36px Cairo, Tajawal, sans-serif";
         ctx.fillText("التكلفة التقديرية للروتين كامل: " + priceText(r.total), W / 2, y + 8);
-        ctx.fillStyle = "#a06a76"; ctx.font = "500 25px Tajawal, sans-serif";
+        ctx.fillStyle = T.soft; ctx.font = "500 25px Tajawal, sans-serif";
         ctx.fillText("أسعار استرشادية تقريبية من السوق المصري — تختلف حسب المكان والعروض", W / 2, y + 56);
-        ctx.fillStyle = "#b08a92"; ctx.font = "400 24px Tajawal, sans-serif";
+        ctx.fillStyle = T.foot; ctx.font = "400 24px Tajawal, sans-serif";
         ctx.fillText("صُنعت بمنظّم روتين العناية بالبشرة — للتوعية العامة وليست بديلاً عن طبيب الجلدية", W / 2, y + 94);
         return canvas;
       }
@@ -970,6 +1077,165 @@
             card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
           }).observe(card, { childList: true });
         }
+      })();
+    </script>
+  <script>
+      // ===== Features v3: skin-type quiz, card themes, 7-day event plan =====
+      (function () {
+        "use strict";
+        function el(id) { return document.getElementById(id); }
+        function escT(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+        /* move progress bar to just above the skin-type step (quiz sits above it) */
+        var pb = document.querySelector('.fx-progress');
+        var skinSec = document.querySelector('section[aria-labelledby="h-skin"]');
+        if (pb && skinSec && skinSec.parentNode) skinSec.parentNode.insertBefore(pb, skinSec);
+
+        /* ---------------- Card themes ---------------- */
+        var picker = el('themePicker'), cardEl = el('card');
+        if (picker && cardEl) {
+          picker.addEventListener('click', function (ev) {
+            var btn = ev.target.closest ? ev.target.closest('.swatch') : null;
+            if (!btn) return;
+            var t = btn.getAttribute('data-theme');
+            try { cardTheme = t; } catch (e) { return; }
+            cardEl.classList.remove('theme-rose', 'theme-lavender', 'theme-beige');
+            if (t !== 'plum') cardEl.classList.add('theme-' + t);
+            var kids = picker.querySelectorAll('.swatch');
+            for (var i = 0; i < kids.length; i++) kids[i].setAttribute('aria-pressed', kids[i] === btn ? 'true' : 'false');
+            cardEl.classList.remove('pop'); void cardEl.offsetWidth; cardEl.classList.add('pop');
+          });
+        }
+
+        /* ---------------- Quiz ---------------- */
+        var QUIZ = [
+          { q: "بعد ما تغسلي وشك وتستني ساعة من غير أي منتج، وشك بيكون إيه؟", a: [
+            { t: "لامع ودهني في كل حتة", s: { oily: 2 } },
+            { t: "لامع في الجبهة والأنف بس، والخدود عادية", s: { combo: 2 } },
+            { t: "مشدود وناشف وبيقشّر أحياناً", s: { dry: 2 } },
+            { t: "عادي ومريح، لا لمعان ولا شدّ", s: { normal: 2 } },
+            { t: "بيحمرّ ويلسع بسرعة", s: { sensitive: 2 } }
+          ]},
+          { q: "على آخر اليوم، اللمعان بيظهر فين؟", a: [
+            { t: "في الوش كله", s: { oily: 2 } },
+            { t: "في الجبهة والأنف بس", s: { combo: 2 } },
+            { t: "مفيش لمعان — بيبقى ناشف أكتر", s: { dry: 2 } },
+            { t: "لمعان خفيف وطبيعي", s: { normal: 1 } },
+            { t: "مفيش لمعان، بس فيه احمرار وحكة", s: { sensitive: 2 } }
+          ]},
+          { q: "المسام عندك باينة قد إيه؟", a: [
+            { t: "كبيرة وواضحة في أغلب الوش", s: { oily: 2 } },
+            { t: "واضحة في الجبهة والأنف بس", s: { combo: 2 } },
+            { t: "شبه مش باينة خالص", s: { dry: 1, normal: 1 } },
+            { t: "باينة وحواليها احمرار", s: { sensitive: 1, oily: 1 } }
+          ]},
+          { q: "لما تجربي منتج جديد قوي شوية (مقشر أو سيروم مركز) بيحصل إيه؟", a: [
+            { t: "عادي جداً، بشرتي بتتحمل", s: { oily: 1, normal: 1 } },
+            { t: "لسعة واحمرار على طول", s: { sensitive: 3 } },
+            { t: "بينشّفني وبيقشّر", s: { dry: 2 } },
+            { t: "على حسب المنطقة في وشي", s: { combo: 1 } }
+          ]},
+          { q: "بعد الغسيل على طول، وشك من غير مرطب بيكون؟", a: [
+            { t: "بيشدّ وبيحتاج مرطب فوراً", s: { dry: 2 } },
+            { t: "مريح ومفيش أي شدّ", s: { normal: 2 } },
+            { t: "بيبدأ يلمع بعد شوية قصيرة", s: { oily: 2 } },
+            { t: "الخدود بتشدّ والجبهة بتلمع", s: { combo: 2 } },
+            { t: "بيحمرّ من المية خصوصاً لو سخنة", s: { sensitive: 2 } }
+          ]}
+        ];
+        var SKIN_INFO = {
+          oily: { name: "دهنية", desc: "بشرتك بتفرز دهون زيادة في أغلب الوش، وده بيخلي اللمعان والمسام الواسعة والحبوب ضيوف دائمين — بس بشرتك بتتحمل المنتجات الفعالة أكتر من غيرها." },
+          dry: { name: "جافة", desc: "بشرتك بتنتج دهون قليلة وبتفقد الترطيب بسرعة، فالشدّ والقشور أقرب حاجة لها — الترطيب العميق وحماية حاجز البشرة هما مفتاحك." },
+          combo: { name: "مختلطة", desc: "منطقة الجبهة والأنف عندك دهنية، والخدود عادية أو جافة — يعني وشك محتاج معاملتين مختلفتين في نفس الروتين." },
+          sensitive: { name: "حساسة", desc: "بشرتك بتتفاعل بسرعة مع المنتجات والعوامل الخارجية: احمرار ولسعة وحكة. القاعدة الذهبية ليك: منتجات أقل، ألطف، وبلا عطور." },
+          normal: { name: "عادية", desc: "بشرتك متوازنة — لا دهنية زيادة ولا جافة. هدفك مش العلاج، هدفك الحفاظ على التوازن ده بواقي شمس وروتين ثابت بسيط." }
+        };
+        var ORDER = ["oily", "dry", "combo", "sensitive", "normal"];
+        var TIE = ["sensitive", "dry", "combo", "oily", "normal"];
+        var quizBox = el('quizBox'), qi = 0, scores = null;
+
+        function quizStart() {
+          qi = 0; scores = { oily: 0, dry: 0, combo: 0, sensitive: 0, normal: 0 };
+          quizQuestion();
+        }
+        function quizQuestion() {
+          var item = QUIZ[qi];
+          var dots = "";
+          for (var d = 0; d < QUIZ.length; d++) dots += '<i class="' + (d <= qi ? "on" : "") + '"></i>';
+          var html = '<div class="quiz-anim"><p class="q-count">سؤال ' + (qi + 1) + ' من ' + QUIZ.length + '</p><div class="q-dots">' + dots + '</div>' +
+            '<p class="q-text">' + escT(item.q) + '</p><div class="quiz-answers">';
+          item.a.forEach(function (ans, ai) {
+            html += '<button type="button" class="opt" data-ai="' + ai + '"><span class="opt-name">' + escT(ans.t) + '</span></button>';
+          });
+          html += '</div></div>';
+          quizBox.innerHTML = html;
+          var btns = quizBox.querySelectorAll('.opt');
+          for (var b = 0; b < btns.length; b++) btns[b].addEventListener('click', function () {
+            var ans = QUIZ[qi].a[Number(this.getAttribute('data-ai'))];
+            for (var k in ans.s) scores[k] += ans.s[k];
+            qi++;
+            if (qi < QUIZ.length) quizQuestion(); else quizResult();
+          });
+        }
+        function quizResult() {
+          var best = null, bestScore = -1;
+          TIE.forEach(function (k) { if (scores[k] > bestScore) { bestScore = scores[k]; best = k; } });
+          var info = SKIN_INFO[best];
+          quizBox.innerHTML = '<div class="quiz-result quiz-anim"><p>نتيجتك وصلت</p><p class="big">بشرتك غالباً: ' + escT(info.name) + '</p><p>' + escT(info.desc) + '</p>' +
+            '<p style="font-size:.85rem;opacity:.8">دي نتيجة تقريبية من إجاباتك — لو النتيجة مش شبه إحساسك ببشرتك، عدّلي الاختيار يدوياً تحت عادي.</p>' +
+            '<div class="quiz-actions"><button type="button" class="act primary" id="quizApply">ابني روتيني بالنتيجة دي</button>' +
+            '<button type="button" class="act ghost" id="quizRetry">أعد الاختبار</button></div></div>';
+          el('quizApply').addEventListener('click', function () {
+            var idx = ORDER.indexOf(best);
+            var grid = el('skinGrid');
+            if (grid && grid.children[idx]) {
+              grid.children[idx].click();
+              var skinSec2 = document.querySelector('section[aria-labelledby="h-skin"]');
+              if (skinSec2) skinSec2.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+          el('quizRetry').addEventListener('click', quizStart);
+        }
+        if (quizBox) {
+          quizBox.innerHTML = '<div class="quiz-anim"><p style="line-height:1.85;margin:2px 0 12px">أغلب البنات بيبنوا روتينهم على نوع بشرة غلط أصلاً. جاوبي ٥ أسئلة سريعة عن إحساس بشرتك وهنحدد لك نوعها الأقرب، ونبني الروتين عليه بضغطة واحدة.</p>' +
+            '<button type="button" class="cta" id="quizStart">ابدئي الاختبار</button></div>';
+          el('quizStart').addEventListener('click', quizStart);
+        }
+
+        /* ---------------- 7-day event plan ---------------- */
+        var planBtn = el('planBtn'), planOut = el('planOut');
+        function buildPlan() {
+          var skin = null;
+          try { skin = state.skin; } catch (e) {}
+          var days = [];
+          days.push({ d: "أيام ٧–٥", t: "ثبّتي على روتينك الحالي زي ما هو — من النهاردة ممنوع أي منتج جديد لحد بعد المناسبة. ركّزي على الترطيب والنوم الكويس وشرب المية." });
+          if (skin === "sensitive") days.push({ d: "قبلها بـ٤ أيام", t: "بشرتك حساسة فمفيش تقشير خالص الأسبوع ده. اعملي ماسك ترطيب مهدّئ من غير عطور لو متعودة عليه، وكمادات مية فاترة لو فيه احمرار." });
+          else days.push({ d: "قبلها بـ٤ أيام", t: "ده آخر معاد لأي تقشير — وشرط يكون مقشر لطيف متعودة عليه قبل كده. بعد اليوم ده مفيش مقشرات ولا سكراب لحد المناسبة." });
+          days.push({ d: "قبلها بـ٣ أيام", t: "جلسة ترطيب عميق: شيت ماسك مرطب بعد الغسول، وبعده مرطبك العادي. نامي بدري على قد ما تقدري — النوم بيبان على الوش فعلاً." });
+          if (skin === "oily" || skin === "combo") days.push({ d: "قبلها بيومين", t: "ماسك طيني ١٠ دقايق على المنطقة الدهنية بس (الجبهة والأنف) عشان اللمعان يوم المناسبة يبقى تحت السيطرة — وبعده ترطيب خفيف." });
+          else if (skin === "dry") days.push({ d: "قبلها بيومين", t: "طبقة ترطيب إضافية بالليل: سيروم هيالورونيك على بشرة منديّة وبعده كريم غني — وكرريها ليلة المناسبة كمان." });
+          else if (skin === "sensitive") days.push({ d: "قبلها بيومين", t: "روتين مختصر جداً: غسول لطيف ومرطب مهدّئ بس. أي حاجة زيادة الأسبوع ده مخاطرة من غير داعي." });
+          else days.push({ d: "قبلها بيومين", t: "خلي الروتين ثابت وبسيط، وراجعي منتجاتك: اللي هيخلص قبل المناسبة بيومين هاتي بديله نفسه من دلوقتي — مش منتج جديد." });
+          days.push({ d: "ليلة المناسبة", t: "غسول لطيف، شيت ماسك مرطب (لو متعودة عليه)، ومرطب — وبس. مفيش أكتيف قوي الليلة دي مهما حصل، ونامي بدري وغيّري كيس المخدة." });
+          if (skin === "oily" || skin === "combo") days.push({ d: "يوم المناسبة", t: "شطف خفيف الصبح، مرطب جل خفيف، واقي شمس، واستني ١٠ دقايق قبل الميكب. خدي معاكي مناديل امتصاص دهون للتصليحات السريعة." });
+          else days.push({ d: "يوم المناسبة", t: "شطف خفيف الصبح (أو غسولك اللطيف)، مرطب، واقي شمس، واستني ١٠ دقايق قبل ما تبدئي الميكب عشان يثبت أحلى." });
+          var rules = "<strong>ممنوعات الأسبوع ده:</strong> منتج جديد لأول مرة، ريتينول لأول مرة، تقشير قوي أو سكراب خشن، جلسة تنظيف عميق في صالون، وعصر أو فقش أي حبة — كل دول ممكن يبوّظوا اللي بنجهّز له.";
+          var html = '<div class="plan-rules">' + rules + '</div><div class="plan-timeline">';
+          days.forEach(function (dy) { html += '<div class="plan-day"><span class="plan-badge">' + escT(dy.d) + '</span><p>' + escT(dy.t) + '</p></div>'; });
+          html += '</div>';
+          if (!skin) html += '<p style="margin-top:12px;font-size:.9rem;opacity:.85">ملحوظة: اخترتي نوع بشرتك فوق؟ الخطة دي عامة — لو اخترتي نوع بشرتك ودستي الزرار تاني هتتظبط على بشرتك بالظبط.</p>';
+          html += '<button type="button" class="act ghost plan-copy" id="planCopy">انسخي الخطة نص</button>';
+          planOut.innerHTML = html;
+          el('planCopy').addEventListener('click', function () {
+            var lines = ["خطة ٧ أيام قبل المناسبة — منظّم روتين العناية بالبشرة", rules.replace(/<[^>]+>/g, "")];
+            days.forEach(function (dy) { lines.push(dy.d + ": " + dy.t); });
+            var done = function () { var b = el('planCopy'); if (b) { b.textContent = "اتنسخت ✓"; setTimeout(function () { b.textContent = "انسخي الخطة نص"; }, 2500); } };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lines.join("\n")).then(done, done);
+            else done();
+          });
+          planOut.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        if (planBtn) planBtn.addEventListener('click', buildPlan);
       })();
     </script>
   </body>
