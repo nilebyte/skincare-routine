@@ -170,8 +170,9 @@
         font-size: .88rem; display: grid; place-items: center;
       }
       .rbody { flex: 1; min-width: 0; }
-      .rname { font-family: "Cairo", sans-serif; font-weight: 800; font-size: 1rem; color: #5b2b38; }
-      .rname .rfreq { font-family: "Tajawal", sans-serif; font-weight: 700; font-size: .78rem; color: #b34a63; background: #f9e3e0; border-radius: 999px; padding: 1px 9px; margin-inline-start: 6px; white-space: nowrap; }
+      .rname { font-family: "Cairo", sans-serif; font-weight: 800; font-size: 1rem; color: #5b2b38; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; line-height: 1.5; }
+      .rname .rname-text { min-width: 0; }
+      .rname .rfreq { font-family: "Tajawal", sans-serif; font-weight: 700; font-size: .78rem; color: #b34a63; background: #f9e3e0; border-radius: 999px; padding: 1px 9px; white-space: nowrap; flex: none; line-height: 1.6; }
       .rdesc { font-size: .92rem; line-height: 1.65; color: #6d4750; margin-top: 1px; }
       .rprice { font-size: .83rem; font-weight: 700; color: #5f7d5a; margin-top: 3px; }
       .weekly-box {
@@ -664,7 +665,7 @@
 
       function stepHTML(step, idx, P) {
         return '<li><span class="rnum">' + (idx + 1) + '</span><div class="rbody">' +
-          '<div class="rname">' + esc(step.name) + '<span class="rfreq">' + esc(step.freq) + "</span></div>" +
+          '<div class="rname"><span class="rname-text">' + esc(step.name) + '</span><span class="rfreq">' + esc(step.freq) + "</span></div>" +
           '<div class="rdesc">' + esc(step.desc) + "</div>" +
           '<div class="rprice">السعر التقريبي: ' + priceText(P[step.cat]) + "</div>" +
           "</div></li>";
