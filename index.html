@@ -228,38 +228,50 @@
     <meta name="theme-color" content="#b34a63">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.2c2.9 3.6 6 7.3 6 10.6a6 6 0 1 1-12 0C6 10.5 9.1 6.8 12 3.2Z' fill='%23b34a63'/%3E%3C/svg%3E">
     <style id="anim-layer">
-      /* ===== Animation layer (site edition) ===== */
+      /* ===== Animation layer v2 (site edition) ===== */
       @keyframes drift1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-40px,30px) scale(1.15); } }
       @keyframes drift2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(50px,-25px) scale(1.1); } }
       @keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-9px) rotate(3deg); } }
       @keyframes shine { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
       @keyframes cardIn { 0% { opacity: 0; transform: translateY(22px) scale(.97); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
       @keyframes pulseGlow { 0%,100% { box-shadow: 0 10px 30px rgba(179,74,99,.28); } 50% { box-shadow: 0 14px 42px rgba(179,74,99,.5); } }
-      body::before, body::after {
-        content: ""; position: fixed; border-radius: 50%; filter: blur(70px);
-        pointer-events: none; z-index: -1; opacity: .5;
-      }
-      body::before { width: 420px; height: 420px; top: -120px; inset-inline-start: -100px;
-        background: radial-gradient(circle, #f6c9d4 0%, rgba(246,201,212,0) 70%); animation: drift1 14s ease-in-out infinite; }
-      body::after { width: 460px; height: 460px; bottom: -160px; inset-inline-end: -120px;
-        background: radial-gradient(circle, #f9e3c8 0%, rgba(249,227,200,0) 70%); animation: drift2 18s ease-in-out infinite; }
+      @keyframes riseIn { 0% { opacity: 0; transform: translateY(14px) scale(.98); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+      @keyframes popSel { 0% { transform: scale(1); } 40% { transform: scale(1.045); } 100% { transform: scale(1); } }
+      @keyframes sweep { 0% { inset-inline-start: -80%; } 100% { inset-inline-start: 130%; } }
+      @keyframes floatY { 0%,100% { transform: translateY(0) rotate(0deg); opacity: .25; } 50% { transform: translateY(-16px) rotate(40deg); opacity: .9; } }
+      @keyframes barber { 0% { background-position: 0 0; } 100% { background-position: 28px 0; } }
+      body::before, body::after { content: ""; position: fixed; border-radius: 50%; filter: blur(70px); pointer-events: none; z-index: -1; opacity: .55; }
+      body::before { width: 420px; height: 420px; top: -120px; inset-inline-start: -100px; background: radial-gradient(circle, #f6c9d4 0%, rgba(246,201,212,0) 70%); animation: drift1 14s ease-in-out infinite; }
+      body::after { width: 460px; height: 460px; bottom: -160px; inset-inline-end: -120px; background: radial-gradient(circle, #f9e3c8 0%, rgba(249,227,200,0) 70%); animation: drift2 18s ease-in-out infinite; }
+      #fx-glow { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 20%), rgba(232,144,124,.13), transparent 70%); }
+      .hero { position: relative; }
       .hero .drop { animation: bob 4.5s ease-in-out infinite; display: inline-flex; }
-      .hero h1 {
-        background: linear-gradient(90deg, #8e2f47, #b34a63, #d4788c, #b34a63, #8e2f47);
-        background-size: 220% auto; -webkit-background-clip: text; background-clip: text;
-        -webkit-text-fill-color: transparent; color: transparent; animation: shine 7s linear infinite;
-      }
-      html.anim .step-block, html.anim .tips, html.anim footer, html.anim .cta, html.anim .cta-note {
-        opacity: 0; transform: translateY(20px);
-      }
-      html.anim .inview {
-        opacity: 1 !important; transform: translateY(0) !important;
-        transition: opacity .7s ease, transform .7s cubic-bezier(.22,.8,.32,1) !important;
-      }
+      .hero h1 { background: linear-gradient(90deg, #8e2f47, #b34a63, #d4788c, #b34a63, #8e2f47); background-size: 220% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: shine 7s linear infinite; }
+      .fx-spark { position: absolute; color: #d4788c; pointer-events: none; animation: floatY 5s ease-in-out infinite; }
+      html.anim .step-block, html.anim .tips, html.anim footer, html.anim .cta, html.anim .cta-note { opacity: 0; transform: translateY(20px); }
+      html.anim .inview { opacity: 1 !important; transform: translateY(0) !important; transition: opacity .7s ease, transform .7s cubic-bezier(.22,.8,.32,1) !important; }
+      .opt, .chip { animation: riseIn .5s cubic-bezier(.22,.8,.32,1) both; transform-style: preserve-3d; will-change: transform; }
+      .grid .opt:nth-child(2), .budget-grid .opt:nth-child(2), .chips .chip:nth-child(2) { animation-delay: .06s; }
+      .grid .opt:nth-child(3), .budget-grid .opt:nth-child(3), .chips .chip:nth-child(3) { animation-delay: .12s; }
+      .grid .opt:nth-child(4), .chips .chip:nth-child(4) { animation-delay: .18s; }
+      .grid .opt:nth-child(5), .chips .chip:nth-child(5) { animation-delay: .24s; }
+      .chips .chip:nth-child(6) { animation-delay: .3s; }
+      .just-selected { animation: popSel .32s ease !important; }
+      .cta { position: relative; overflow: hidden; }
       .cta:not(:disabled) { animation: pulseGlow 2.6s ease-in-out infinite; }
+      .cta:not(:disabled)::after { content: ""; position: absolute; top: 0; bottom: 0; width: 45%; inset-inline-start: -80%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); animation: sweep 2.8s ease-in-out infinite; }
+      .fx-progress { margin: 4px 0 20px; }
+      .fx-progress-track { height: 10px; border-radius: 99px; background: rgba(179,74,99,.14); overflow: hidden; }
+      .fx-progress-fill { height: 100%; width: 0%; border-radius: 99px; background: repeating-linear-gradient(45deg, #b34a63 0 10px, #c95a76 10px 20px); background-size: 28px 100%; animation: barber 0.7s linear infinite; transition: width .6s cubic-bezier(.22,.8,.32,1); }
+      .fx-progress-text { margin-top: 7px; font-size: .86rem; opacity: .85; text-align: center; }
       #card.pop { animation: cardIn .55s cubic-bezier(.22,.8,.32,1); }
-      .grid > *, .budget-grid > *, .chips > * { transition: transform .18s ease, box-shadow .18s ease, border-color .15s ease, background .15s ease; }
-      .grid > *:hover, .budget-grid > *:hover, .chips > *:hover { transform: translateY(-3px); }
+      .card .rsteps li { animation: riseIn .5s cubic-bezier(.22,.8,.32,1) both; }
+      .card .rsteps li:nth-child(2) { animation-delay: .07s; } .card .rsteps li:nth-child(3) { animation-delay: .14s; }
+      .card .rsteps li:nth-child(4) { animation-delay: .21s; } .card .rsteps li:nth-child(5) { animation-delay: .28s; }
+      .card .rsteps li:nth-child(6) { animation-delay: .35s; } .card .rsteps li:nth-child(7) { animation-delay: .42s; }
+      .card .card-sec-head .ic { display: inline-flex; animation: bob 5s ease-in-out infinite; }
+      .tips li { animation: riseIn .5s ease both; } .tips li:nth-child(2) { animation-delay: .08s; } .tips li:nth-child(3) { animation-delay: .16s; } .tips li:nth-child(4) { animation-delay: .24s; }
+      #fx-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation: none !important; transition: none !important; }
         html.anim .step-block, html.anim .tips, html.anim footer, html.anim .cta, html.anim .cta-note { opacity: 1; transform: none; }
@@ -351,7 +363,8 @@
         { id: "dryness", name: "جفاف" },
         { id: "pigment", name: "تصبغات" },
         { id: "pores", name: "مسام واسعة" },
-        { id: "redness", name: "حساسية واحمرار" }
+        { id: "redness", name: "حساسية واحمرار" },
+        { id: "aging", name: "خطوط وتجاعيد" }
       ];
       var BUDGETS = [
         { id: "eco", name: "اقتصادية", desc: "منتجات صيدلية أساسية بأسعار في المتناول" },
@@ -439,6 +452,8 @@
         var pmTreatments = [];
         if (has("acne")) pmTreatments.push({ cat: "treatment", name: "علاج الحبوب (حمض الساليسيليك)", freq: "ابدئي ليلتين أسبوعياً", desc: "منتج بحمض الساليسيليك (BHA) على بشرة ناشفة تماماً: بينضّف المسام من جوّه وبيساعد على تقليل الحبوب والرؤوس السوداء. ابدئي ليلتين في الأسبوع وزوّدي بالتدريج حسب تحمّل بشرتك، ومتجمعيهوش في نفس الليلة مع مقشّرات تانية." });
         if (has("pigment")) pmTreatments.push({ cat: "serum", name: "سيروم تفتيح ليلي", freq: "يومياً بالتدريج", desc: "سيروم ليلي بمكوّنات مفتّحة لطيفة زي النياسيناميد أو الألفا أربوتين أو حمض الكوجيك: بيشتغل على التصبغات والبقع بالتدريج مع الانتظام وواقي الشمس الصبح." });
+        if (has("aging") && !gentle) pmTreatments.push({ cat: "serum", name: "سيروم ريتينول ليلي", freq: "ابدئي ليلتين أسبوعياً", desc: "الريتينول أنجح مكوّن مثبت علمياً للخطوط الرفيعة وملمس البشرة: كمية بحجم حبة البسلة على وش ناشف تماماً، وابدئي ليلتين أسبوعياً وزوّدي بالتدريج حسب تحمّل بشرتك. ممنوع في نفس الليلة مع المقشّرات أو علاج الحبوب — بدّلي الليالي، وواقي الشمس الصبح إلزامي معاه. ولو حامل أو بترضّعي، وقّفيه تماماً واستشيري طبيبك." });
+        if (has("aging") && gentle) pmTreatments.push({ cat: "serum", name: "بديل لطيف للريتينول", freq: "يومياً", desc: "بشرتك حساسة فالريتينول القوي ممكن يهيّجها؛ الأأمن سيروم ببتيدات أو باكوتشيول: بدائل ألطف بتساعد على شدّ البشرة وتقليل مظهر الخطوط من غير تهيّج، ومناسبة للاستخدام اليومي." });
         if (has("pores") && !has("acne")) pmTreatments.push({ cat: "treatment", name: "مقشّر كيميائي لطيف", freq: "مرة أسبوعياً", desc: "مقشّر كيميائي لطيف (أحماض AHA/BHA بتركيز منخفض) مرة واحدة أسبوعياً: بيشيل الخلايا الميتة اللي بتوسّع مظهر المسام. مفيش فرك ولا سكراب خشن." });
         if (has("dryness") || skin === "dry") pmTreatments.push({ cat: "serum", name: "سيروم ترطيب ليلي", freq: "يومياً", desc: "سيروم مرطّب (هيالورونيك أو سيراميد) قبل الكريم الليلي: الليل هو وقت الترميم، والترطيب العميق بيفرق مع الجفاف والشدّ." });
         if (gentle) pmTreatments.push({ cat: "serum", name: "سيروم مرمّم لحاجز البشرة", freq: "يومياً", desc: "سيروم مهدّئ ومرمّم فيه سيراميد أو بانثينول أو سنتيلا: بيقوّي حاجز البشرة وبيقلل الاحمرار واللسعات مع الوقت." });
@@ -446,6 +461,7 @@
         if (!pmTreatments.length) pmTreatments.push({ cat: "treatment", name: "تقشير لطيف أسبوعي", freq: "مرة أسبوعياً", desc: "مرة واحدة في الأسبوع استخدمي مقشّر كيميائي لطيف بدل أي خطوة علاجية: بيجدّد سطح البشرة ويديها نضارة، وباقي الليالي خليها ترطيب وترميم بس." });
         for (var i = 0; i < pmTreatments.length; i++) evening.push(pmTreatments[i]);
         if (pmTreatments.length === 2) notes.push("عندك خطوتين علاجيتين بالليل: بدّلي بينهم ليلة وليلة بدل ما تحطي الاتنين في نفس الليلة، كده بشرتك تستفيد من غير ما تتهيّج.");
+        if (pmTreatments.length) notes.push("أي منتج علاجي يتحط بعيد عن منطقة حوالين العين والشفايف، ولو حصلت لسعة شديدة أو تقشير مؤلم وقّفي المنتج وقللي تكراره.");
         if (gentle && has("acne")) notes.push("بشرتك حساسة وعندك حبوب: ابدئي أي منتج علاجي مرة واحدة أسبوعياً وبتركيز منخفض، ولو الحبوب ملتهبة أو مؤلمة راجعي طبيب جلدية قبل أي علاج منزلي.");
 
         evening.push({ cat: "nightCream", name: "كريم الليل", freq: "يومياً", desc: (skin === "oily" || skin === "combo")
@@ -835,23 +851,119 @@
     </script>
   
     <script>
-      // ===== Animation layer (site edition) =====
+      // ===== Animation layer v2 (site edition) =====
       (function () {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         document.documentElement.classList.add('anim');
         var targets = document.querySelectorAll('.step-block, .tips, footer, .cta, .cta-note');
-        if ('IntersectionObserver' in window) {
+        if ('IntersectionObserver' in window && !reduced) {
           var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-              if (e.isIntersecting) { e.target.classList.add('inview'); io.unobserve(e.target); }
-            });
+            entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('inview'); io.unobserve(e.target); } });
           }, { threshold: 0.12 });
-          targets.forEach(function (el, i) {
-            el.style.transitionDelay = Math.min(i * 90, 270) + 'ms';
-            io.observe(el);
-          });
-        } else {
-          targets.forEach(function (el) { el.classList.add('inview'); });
+          targets.forEach(function (el, i) { el.style.transitionDelay = Math.min(i * 90, 270) + 'ms'; io.observe(el); });
+        } else { targets.forEach(function (el) { el.classList.add('inview'); }); }
+
+        /* cursor glow (desktop) */
+        if (!reduced && window.matchMedia('(pointer: fine)').matches) {
+          var glow = document.createElement('div'); glow.id = 'fx-glow'; document.body.appendChild(glow);
+          document.addEventListener('mousemove', function (ev) {
+            glow.style.setProperty('--mx', ev.clientX + 'px'); glow.style.setProperty('--my', ev.clientY + 'px');
+          }, { passive: true });
         }
+
+        /* floating sparkles in hero */
+        var hero = document.querySelector('.hero');
+        if (hero && !reduced) {
+          var SP = '<svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z" fill="currentColor"/></svg>';
+          for (var k = 0; k < 7; k++) {
+            var sp = document.createElement('span'); sp.className = 'fx-spark'; sp.innerHTML = SP;
+            sp.style.top = (8 + Math.random() * 70) + '%';
+            sp.style.insetInlineStart = (4 + Math.random() * 90) + '%';
+            sp.style.animationDelay = (Math.random() * 4) + 's';
+            sp.style.transform = 'scale(' + (0.6 + Math.random() * 0.9) + ')';
+            hero.appendChild(sp);
+          }
+        }
+
+        /* progress bar */
+        var firstBlock = document.querySelector('.step-block');
+        var fill = null, ptext = null;
+        if (firstBlock) {
+          var wrap = document.createElement('div'); wrap.className = 'fx-progress';
+          wrap.innerHTML = '<div class="fx-progress-track"><div class="fx-progress-fill"></div></div><p class="fx-progress-text"></p>';
+          firstBlock.parentNode.insertBefore(wrap, firstBlock);
+          fill = wrap.querySelector('.fx-progress-fill'); ptext = wrap.querySelector('.fx-progress-text');
+        }
+        function pressedCount(sel) { return document.querySelectorAll(sel + ' [aria-pressed="true"]').length; }
+        function updateProgress() {
+          if (!fill) return;
+          var skin = pressedCount('#skinGrid') > 0, concerns = pressedCount('#concernChips'), budget = pressedCount('#budgetGrid') > 0;
+          var pct = (skin ? 50 : 0) + (budget ? 25 : 0) + (concerns > 0 ? 25 : 0);
+          fill.style.width = pct + '%';
+          ptext.textContent = !skin ? 'ابدئي باختيار نوع بشرتك — دي أهم خطوة' :
+            (concerns === 0 ? 'تمام! اختاري اللي مضايقك (اختياري) أو دوسي «جهّزي روتيني» على طول' : 'كله جاهز — دوسي «جهّزي روتيني» وشوفي بطاقتك');
+        }
+        updateProgress();
+
+        /* selection pop + progress on any aria-pressed change */
+        if ('MutationObserver' in window) {
+          new MutationObserver(function (muts) {
+            muts.forEach(function (m) {
+              var el = m.target;
+              if (el.getAttribute('aria-pressed') === 'true' && !reduced) {
+                el.classList.remove('just-selected'); void el.offsetWidth; el.classList.add('just-selected');
+              }
+            });
+            updateProgress();
+          }).observe(document.body, { attributes: true, attributeFilter: ['aria-pressed'], subtree: true });
+        }
+
+        /* 3D tilt on option cards (desktop) */
+        if (!reduced && window.matchMedia('(pointer: fine)').matches) {
+          document.addEventListener('mousemove', function (ev) {
+            var card = ev.target.closest ? ev.target.closest('.opt') : null;
+            document.querySelectorAll('.opt.fx-tilt').forEach(function (c) { if (c !== card) { c.classList.remove('fx-tilt'); c.style.transform = ''; } });
+            if (!card) return;
+            var r = card.getBoundingClientRect();
+            var rx = ((ev.clientY - r.top) / r.height - 0.5) * -5;
+            var ry = ((ev.clientX - r.left) / r.width - 0.5) * 5;
+            card.classList.add('fx-tilt'); card.style.transform = 'perspective(600px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-3px)';
+          }, { passive: true });
+        }
+
+        /* confetti */
+        function confetti() {
+          if (reduced) return;
+          var cv = document.createElement('canvas'); cv.id = 'fx-confetti';
+          cv.width = window.innerWidth; cv.height = window.innerHeight; document.body.appendChild(cv);
+          var ctx = cv.getContext('2d');
+          var colors = ['#b34a63', '#e8907c', '#c08a3e', '#f6c9d4', '#93334d'];
+          var parts = [];
+          for (var i = 0; i < 80; i++) parts.push({
+            x: cv.width / 2 + (Math.random() - 0.5) * cv.width * 0.5, y: cv.height * 0.35,
+            vx: (Math.random() - 0.5) * 9, vy: -(4 + Math.random() * 7),
+            w: 5 + Math.random() * 6, h: 3 + Math.random() * 5,
+            rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.25,
+            color: colors[i % colors.length], life: 1
+          });
+          var start = null;
+          function frame(ts) {
+            if (!start) start = ts;
+            var t = (ts - start) / 1000;
+            ctx.clearRect(0, 0, cv.width, cv.height);
+            parts.forEach(function (pt) {
+              pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.22; pt.rot += pt.vr; pt.life = Math.max(0, 1 - t / 1.6);
+              ctx.save(); ctx.translate(pt.x, pt.y); ctx.rotate(pt.rot); ctx.globalAlpha = pt.life;
+              ctx.fillStyle = pt.color; ctx.fillRect(-pt.w / 2, -pt.h / 2, pt.w, pt.h); ctx.restore();
+            });
+            if (t < 1.7) requestAnimationFrame(frame); else cv.remove();
+          }
+          requestAnimationFrame(frame);
+        }
+        var buildBtn = document.getElementById('buildBtn');
+        if (buildBtn) buildBtn.addEventListener('click', function () { setTimeout(confetti, 120); });
+
+        /* card pop on (re)generation */
         var card = document.getElementById('card');
         if (card && 'MutationObserver' in window) {
           new MutationObserver(function () {
